@@ -1,6 +1,6 @@
 # Cool Boarders 4 (PAL and USA): notes
 
-"Read" means read in the code or on the disc, "seen" means seen in the running game. All of the below is read (2026-12-28) unless it says seen.
+"Read" means read in the code or on the disc, "seen" means seen in the running game. The first sections are read (2026-12-28) unless they say seen.
 
 ## Discs
 
@@ -31,15 +31,40 @@
 - gp: 0x800723A0 (Europe), 0x80071EE0 (USA).
 - Neither program reads the BIOS region letter, so OpenBIOS cannot turn the European game to 60 Hz that way.
 
+## Seen in the running game (2026-12-28)
+
+- Both discs: publisher logos, intro video, title, main menu. 49.9 VBlanks a second in Europe, 59.8 in the USA. English on both. The race display
+  reads TIME and KPH in Europe, G-SHOCK and MPH in the USA.
+- Both overlays run as native code on both discs: 7 interpreted instructions, no unknown dispatch.
+- Europe: ONE PLAYER, then name entry, game type (single event, practice, tournament, trickmaster, statistics), difficulty, mountain (Vermont,
+  Colorado, France, Japan, Alaska), event (down hill, slope style, half pipe, big air, CBX, special), rider type, rider, board, stance, loading, race
+  with its pause menu.
+- Save (Europe): options menu, SAVE OPTIONS, "Save records&options file?", a block of card 1, "Saved successfully". At the next start the game loads it
+  by itself ("Records & options autoloaded") and waits for CROSS. The card file holds BESCES-02283.
+- Screen shown by the front end: a pointer at 0x800D5D98 (Europe) and 0x800D62B0 (USA), see `tools/run/cb4.py`.
+
+To check:
+- The first race walk had 4 sound underruns in the race; cause unknown (`tools/run/route_race.py` writes the time of each).
+- In two pictures of that walk, at 0:26 and 0:27 of the race, a tree close to the camera and the left edge are drawn as large blocks. Not yet
+  compared with the software renderer.
+
 ## Players
 
-The menus have texts for controller 1 and 2 and a list that goes up to PLAYER 4. How four players share the pads (in turns or with a multitap)
-is to be seen in the running game.
+With one pad TWO PLAYER and FOUR PLAYER are greyed; with two pads both can be chosen, so four players do not need a multitap (seen on the menu; the
+turns of players 3 and 4 not yet). The kit declares 2 players.
+
+## Plan to 0.1.0
+
+1. A whole race to its results, then the same routes on the American disc.
+2. Pictures a second in a race on both discs; that decides which disc the texts recommend (expected: the American one, 30 against 25).
+3. The two points above (sound, blocks), then 30 minutes of play (FARM.md 4c).
+4. DualPass HD textures made from the player's own disc (C29, C42): find the pictures in CD.DAT.
+5. Kits for macOS, Windows and Linux, proofs and texts.
 
 ## Commands
 
 Heavy jobs go through the queues (`tools/heavy_lock.sh` here, `shared/pool.py` for the Mac minis). Debug port 4389. The discs are read from `ISO/` and
-`ISO/USA/`, which git ignores. `tools/run/farm.sh first` does everything from the discs on one machine.
+`ISO/USA/`, which git ignores. `tools/run/farm.sh first|look|routes` does everything from the discs on one machine.
 
 ```bash
 tools/heavy_lock.sh coolboarders4-gen tools/run/generate.sh
