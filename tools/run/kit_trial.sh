@@ -27,6 +27,7 @@ setup() {   # setup <disc>: generate and rebuild inside the kit folder, as a new
 if [ "$MODE" = play ]; then
   for d in 1 2; do
     setup $d || exit 1
+    rm -rf "$W/saves-test"      # a card for each disc: with the other edition's save on it, the save screen asks to overwrite it
     for s in save load race; do
       DISC=$d run $s$d env PLAYER_VIDEO=1 "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/route_$s.py"
       grep -E "cards with|sound gaps|VBlanks|unknown|FAIL" "$OUT/$s$d.txt" | cut -c1-200 | tail -6
