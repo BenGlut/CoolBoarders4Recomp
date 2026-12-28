@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
-"""route_modes.py: the game types a single event does not show. CB4_MODE=two, four: two or four pads, Two or Four Player, the first event offered, every pad plays,
+"""route_modes.py: the game types a single event does not show. CB4_MODE=two, four: Two or Four Player with two pads (the engine has two ports: four riders share them), the first event offered, every pad plays,
 to its results, until the game asks for a set-up again.
 CB4_MODE=tourney: One Player, the third game type (Tournament), then every event it gives, until the main menu is back. It does not steer: it holds UP and
-jumps, presses CROSS on each screen between events, and writes each new screen with its picture. LIMIT: seconds for one event (420).
-TURBO=1: the game runs as fast as the computer can (a whole tournament does not fit in one job at the console's speed); no speed or
-sound measured then counts."""
+jumps, presses CROSS on each screen between events, and writes each new screen with its picture. LIMIT: seconds for one event (420)."""
 from cb4 import *
 MODE = os.environ.get('CB4_MODE', 'tourney')       # not MODE: run.sh has a MODE of its own, the window
-LIMIT = int(os.environ.get('LIMIT', '420')); PADS = dict(two=2, four=4).get(MODE, 1)
+LIMIT = int(os.environ.get('LIMIT', '420')); PADS = dict(two=2, four=2).get(MODE, 1)
 for p in range(1, PADS + 1): put(p)
 to_main()
-if os.environ.get('TURBO'): call('turbo', enabled=1)
 for _ in range(dict(two=1, four=2).get(MODE, 0)): press('DOWN', after=60)
 shot('mode-chosen')
 reach('next', lambda: screen() not in ('main', ''), keys='CROSS', patience=120); say(f'screen "{screen()}"'); shot('next')
@@ -31,7 +28,7 @@ def play(n):
         for p in range(1, PADS + 1): put(p)
         for p in range(1, PADS + 1): press('TRIANGLE', port=p, after=60 // PADS)          # past the replay: each rider's own pad (they take turns)
     say(f'event {n} left after {time.time() - t0:.0f} s, {(frame() - f0) / (time.time() - t0):.2f} VBlanks a second, {sound()[0] - gaps0} sound gap(s), screen "{screen()}"')
-events = 0; last = None; same_screen = 0; steps_left = 300; before = set(); wanted = int(os.environ.get('EVENTS', '1' if PADS > 1 else '0'))     # 0: all of them
+events = 0; seen = []; last = None; same_screen = 0; steps_left = 300; before = set(); wanted = int(os.environ.get('EVENTS', '1' if PADS > 1 else '0'))     # 0: all of them
 while steps_left:
     steps_left -= 1; s = screen()
     if s == '':
@@ -44,6 +41,9 @@ while steps_left:
     same_screen = same_screen + 1 if s == last else 0; last = s
     if same_screen < 2: say(f'screen "{s}"'); shot(f'e{events}-screen')
     if same_screen > 25: shot('stuck'); fail(f'the screen "{s}" does not go on')
+    seen.append(s); del seen[:-8]
+    # two screens that send back to each other: "overwrite file?" answers NO by default, then asks for the block again
+    if same_screen == 0 and seen.count(s) >= 3 and len(set(seen)) == 2: press('UP', port=1, after=60); say('UP, then')
     press('CROSS', port=1 + same_screen // 3 % PADS, after=150)
 shot('end'); say(f'{events} event(s), screen "{screen()}"')
 report(); print('sound gaps in all:', sound()[0], 'dropped:', sound()[1])
