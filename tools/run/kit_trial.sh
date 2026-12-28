@@ -32,6 +32,13 @@ if [ "$MODE" = sound ]; then
     DISC=$d run sound$d env PLAYER_VIDEO=1 SOUND=real "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/route_race.py"
     grep -E "host:|gap|sound:|VBlanks|FAIL" "$OUT/sound$d.txt" | cut -c1-200 | tail -8
     kill $SAMPLER; echo "disc $d: most memory seen, at 4x: $(sort -n "$OUT/rss$d.txt" | tail -1) KB"
+  # the same run with the HD textures on, European disc: the kit's own tool makes the pack
+  setup 1 || exit 1
+  python3 -I "$R/tools/assets/cb4_hdpack.py" "$T"/ISO/*.cue --out "$T/hdpack" --ai > "$OUT/pack.txt" 2>&1 || { tail -5 "$OUT/pack.txt"; exit 1; }
+  ( while sleep 5; do ps -axo rss=,command= | awk '/build-release\/Cool_Boarders_4/ && !/awk/ {print $1}'; done ) > "$OUT/rsshd.txt" & SAMPLER=$!
+  DISC=1 run soundhd env PLAYER_VIDEO=1 SOUND=real GAME_HD="$T/hdpack" "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/route_race.py"
+  grep -E "host:|gap|VBlanks|FAIL" "$OUT/soundhd.txt" | cut -c1-200 | tail -5
+  kill $SAMPLER; echo "disc 1 with HD: most memory seen, at 4x: $(sort -n "$OUT/rsshd.txt" | tail -1) KB"
   done
 elif [ "$MODE" = play ]; then
   for d in 1 2; do
