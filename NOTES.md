@@ -77,7 +77,8 @@ the disc. Read by `tools/assets/cb4_textures.py`.
   picture that follows any palette.
 - HD pack on the European disc (2026-12-28): in the race, every textured draw takes an HD picture (68,000 to 116,000 a view); menus 87 to 100 %.
   What stays original: the small previews of an event's sign and board (91 x 158, 100 x 100, 126 x 89, not stored as one piece on the disc),
-  member 1, and pieces under 8 dots wide or high (the clock's digits, 6 x 7 with soft edges, turned into lumps by the first pass).
+  member 1, pieces under 8 dots wide or high (the clock's digits, 6 x 7 with soft edges) and the boxes of the top bar (TIME, KPH, RUN, 12 high):
+  the first pass turns their letters into lumps. Counts: `docs/hd-coverage.json`.
 
 ## Players
 
