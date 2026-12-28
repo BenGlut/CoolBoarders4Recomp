@@ -2,7 +2,7 @@
 # farm.sh <job>: what one job of shared/pool.py does on a Mac mini: the programs from the discs there, then their runs. The pictures of each run stay in
 # logs/kept/<DISC>-<script>, the reports in logs/farm-*.txt. DISCS="1" or "2" in front limits the job to one edition.
 #   first   generate and build, then 4 minutes of START and CROSS from power-on
-#   routes  generate and build, save options, load them after a restart, a whole race (Europe)
+#   routes  generate and build Europe, save options, load them after a restart, a whole race (Europe)
 #   look    generate and build, then the Europe menus: options, four pads, into a race; pictures in logs/kept, memory in logs/ram
 cd "$(dirname "$0")/../.." || exit 1; mkdir -p logs
 C=psxrecomp/recompiler/build/CMakeCache.txt; [ ! -f $C ] || grep -q "CMAKE_HOME_DIRECTORY:INTERNAL=$PWD/" $C || rm -rf psxrecomp/recompiler/build    # copied from another computer
@@ -25,7 +25,7 @@ case "$1" in
     run walk-race env DISC=1 tools/run/run.sh build-release tools/run/walk.py "$W CROSS 200 ram:type CROSS 200 CROSS 200 CROSS 200 CROSS 200 ram:event CROSS 200 CROSS 200 CROSS 300 CROSS 300 CROSS 300 CROSS 1500 sound ram:race UP 300 UP 600 sound START 100 ram:pause DOWN DOWN DOWN DOWN DOWN DOWN" ;;
   routes)
     rm -rf saves-test
-    for d in 1 2; do DISC=$d run gen$d tools/run/generate.sh && DISC=$d run build$d tools/run/build.sh || { tail -20 logs/farm-gen$d.txt logs/farm-build$d.txt; exit 1; }; done
+    DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
     for s in save load race; do DISC=1 run route-$s tools/run/run.sh build-release tools/run/route_$s.py; grep -E "cards with|sound|VBlanks|unknown|FAIL|screen" logs/farm-route-$s.txt | cut -c1-300 | tail -14; done ;;
   *) echo "first, look or routes"; exit 2 ;;
 esac

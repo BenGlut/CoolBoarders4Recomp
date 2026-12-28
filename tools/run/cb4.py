@@ -21,4 +21,5 @@ def sound():
     o = call('audio_stats').get('out', {}); return o.get('underruns', 0), o.get('overflow_drops', 0)
 def stamp(): return time.strftime('%H:%M:%S')
 def to_main():
-    put(1); reach('main', at('main'), keys='START', patience=250, limit=240); frames(200); shot('main')
+    # CROSS too: with a save on the card the game stops on "Records & Options autoloaded" and waits for it
+    put(1); reach('main', at('main'), keys='START CROSS', patience=250, limit=240); frames(200); shot('main')
