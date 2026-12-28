@@ -31,6 +31,7 @@
 
 | | |
 |:---:|:---:|
+| <img src="docs/screenshots/menu.jpg" alt="The main menu: one, two or four players, options, credits"> | <img src="docs/screenshots/board.jpg" alt="The choice of the board, with its speed, response and stability"> |
 | <img src="docs/screenshots/riders.jpg" alt="The start of a run, with two other riders"> | <img src="docs/screenshots/cabin.jpg" alt="A turn between frosted trees and a wooden cabin"> |
 | <img src="docs/screenshots/fall.jpg" alt="A fall, the board in the air"> | <img src="docs/screenshots/slope.jpg" alt="Fast down a narrow part of the slope between fences"> |
 
