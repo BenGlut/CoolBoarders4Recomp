@@ -1,0 +1,53 @@
+# Made by psxrecomp's probe_disc.py from the owner's disc (shared/new_port.py). What the study finds is added by hand, with its reason.
+
+[game]
+name = "Cool Boarders 4"
+id = "SCES-02283"
+players = 2
+exe = "disc/SCES_022.83"
+disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+load_address = "0x80010000"
+entry_pc = "0x8005A594"
+text_size = "0x00063800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Cool Boarders 4 (Europe).bin"
+cue_name = "Cool Boarders 4 (Europe).cue"
+boot_exe = "SCES_022.83"
+known_sizes = [233184336]
+known_md5 = [
+  "0f7d8b831f43e79d5a831b1b412aec63",
+]
+known_sha1 = [
+  "8d1dc7c120e084b94b6bf1feb6558f2af11a13d7",
+]
+known_crc32 = [
+  "32a15662",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Cool Boarders 4 Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "ff87d27524a42c4f1d217637837867fb29183f6bed6e573353934c87246ac2af"

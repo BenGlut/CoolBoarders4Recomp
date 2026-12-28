@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "Cool Boarders 4",
+    "id": "SCES-02283",
+    "boot_exe": "SCES_022.83"
+  },
+  "marketing": {
+    "description": "",
+    "publisher": "",
+    "year": "1999",
+    "region": "Europe",
+    "players": 2
+  },
+  "rom_identity": {
+    "cue_name": "Cool Boarders 4 (Europe).cue",
+    "bin_name": "Cool Boarders 4 (Europe).bin",
+    "track_counts": [
+      1
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 233184336,
+      "md5": "0f7d8b831f43e79d5a831b1b412aec63",
+      "sha1": "8d1dc7c120e084b94b6bf1feb6558f2af11a13d7",
+      "crc32": "32a15662"
+    },
+    "disc_fp": "ff87d27524a42c4f1d217637837867fb29183f6bed6e573353934c87246ac2af"
+  },
+  "exe": {
+    "load_address": "0x80010000",
+    "entry_pc": "0x8005A594",
+    "text_size": "0x00063800",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 483,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [
+    "cue has only 1 TRACK \u2014 Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

@@ -1,0 +1,44 @@
+schema = 1
+id = "cool-boarders-4"
+name = "Cool Boarders 4 Recompiled"
+original = "Cool Boarders 4"
+year = 1999
+serial = "SCES-02283"
+region = "Europe (PAL)"
+languages = ["en"]
+summary = "Cool Boarders 4, from your own disc."
+saves = "saves` / `build-release/saves"
+after_build = ["Confirm BIOS and Disc", "PLAY"]
+
+[image]
+cue = 1
+bin = 1
+chd = false
+note = ""
+
+[exe]
+macos = "Cool_Boarders_4"
+windows = "Cool_Boarders_4.exe"
+linux = "Cool_Boarders_4"
+
+[tools]
+macos = ["xcode-select --install", "brew install cmake ninja python"]
+windows = []
+linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
+
+[build]
+time = ""
+memory = ""
+measured_on = ""
+
+[systems]
+macos = "not tested"
+windows = "not tested"
+linux = "not tested"
+
+[[status]]
+area = "The whole game"
+state = "Not tested yet"
+
+[[known_issues]]
+text = "Not built or played yet."
