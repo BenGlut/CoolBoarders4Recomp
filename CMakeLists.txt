@@ -62,6 +62,7 @@ function(cb4_program edition number config boot)
         GEN_FULL_GLOB "${out}/${boot}_full_*.c"
         CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/codegen_setup.c"
     )
+    target_sources(${target} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/cb4_hd_textures.cpp")
     # what codegen_setup.c has to know of this edition
     target_compile_definitions(${target} PRIVATE "CB4_EDITION=\"${edition}\"" "CB4_CONFIG=\"${config}\"" "CB4_TARGET=\"${target}\""
         "CB4_MARKER=\"${out}/${boot}_dispatch.c\"")
@@ -73,6 +74,10 @@ function(cb4_program edition number config boot)
     endforeach()
 endfunction()
 
+# HD Textures (cb4.hd-textures): made from the player's disc by tools/assets/cb4_hdpack.py, run with the Python that builds the game.
+find_package(Python3 COMPONENTS Interpreter)
+set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/cb4_hd_textures.cpp" PROPERTIES
+    COMPILE_DEFINITIONS "CB4_PYTHON=\"${Python3_EXECUTABLE}\";CB4_SOURCE_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}\"")
 # One line per disc. What else a new disc needs: NOTES.md, "To add a disc".
 cb4_program(Europe 1 game.toml SCES_022.83)
 cb4_program(USA    2 Cool_Boarders_4_USA.game.toml SCUS_945.59)
