@@ -24,7 +24,11 @@ def say(*a): print(f'{time.time() - T0:6.1f}s frame {frame()}', *a, flush=True)
 def shot(name):
     global _n; _n += 1; p = f'{OUT}/{_n:03d}-{name}.png'
     if os.path.exists(p): os.remove(p)
-    picture(p)                                                                           # the game writes it with its next picture
+    for again in range(100):                                                             # the game writes it with its next picture
+        try: picture(p); break
+        except SystemExit as e:                                  # without a window there is no picture while the game has its display off
+            if 'display disabled' not in str(e) or again == 99: raise
+            time.sleep(0.2)
     for ask in (lambda: None, lambda: call('screenshot_file', path=p)):                  # none while the game shows nothing new: take the video memory
         ask(); end = time.time() + 5
         while time.time() < end:
