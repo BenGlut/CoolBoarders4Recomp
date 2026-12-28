@@ -24,6 +24,9 @@ def play(n):
         frames(30)
         for p in range(1, PADS + 1): put(p, 'UP')
         k += 1
+        if time.time() - t0 > 150 and k % 4 == 0:      # a rider left against a fence never finishes: a touch of the direction
+            for p in range(1, PADS + 1): put(p, 'UP+' + ('LEFT' if k % 8 else 'RIGHT'))
+            frames(30)
         if k in (1, 3, 6): shot(f'e{n}-race-{k}'); say(f'event {n}: %.1f new pictures a second, one every %.2f VBlanks' % pictures_a_second())
         for p in range(1, PADS + 1): put(p)
         for p in range(1, PADS + 1): press('TRIANGLE', port=p, after=60 // PADS)          # past the replay: each rider's own pad (they take turns)
