@@ -2,6 +2,10 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.1.1
+
+- With HD textures on, a burst of large flat shapes no longer makes pictures arrive late (engine correction).
+
 ## 0.1.0 (2026-12-28)
 
 First version. Cool Boarders 4 runs as a native program from your own disc, European (SCES-02283) or American (SCUS-94559), with one program
