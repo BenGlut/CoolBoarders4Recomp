@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.svg" width="420" alt="Cool Boarders 4 Recompiled"></p>
+
 <h1 align="center">Cool Boarders 4 Recompiled</h1>
 
 <p align="center">
