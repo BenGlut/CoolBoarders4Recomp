@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""route_modes.py: the game types a single event does not show. MODE=two: two pads, Two Player, one Big Air, both pads play, to its results and back.
+MODE=tourney: One Player, the third game type (Tournament), then every event it gives, until the main menu is back. It does not steer: it holds UP and
+jumps, presses CROSS on each screen between events, and writes each new screen with its picture. LIMIT: seconds for one event (420)."""
+from cb4 import *
+MODE = os.environ.get('MODE', 'tourney'); LIMIT = int(os.environ.get('LIMIT', '420')); PADS = 2 if MODE == 'two' else 1
+for p in range(1, PADS + 1): put(p)
+to_main()
+if MODE == 'two': press('DOWN', after=60)
+shot('mode-chosen')
+reach('next', lambda: screen() not in ('main', ''), keys='CROSS', patience=120); say(f'screen "{screen()}"'); shot('next')
+if MODE == 'tourney':
+    reach('type', lambda: screen() not in ('main', 'name', ''), keys='CROSS', patience=120); shot('game-type')
+    press('DOWN', after=40); press('DOWN', after=60); shot('tournament-chosen'); press('CROSS', after=200)
+def play(n):
+    gaps0 = sound()[0]; t0 = time.time(); f0 = frame(); k = 0; print('unknown dispatches:', call('dispatch_stats').get('miss_total'))
+    while screen() == '':
+        if time.time() - t0 > LIMIT: shot(f'e{n}-stuck'); fail(f'event {n} still running after {LIMIT} s')
+        for p in range(1, PADS + 1): put(p, 'UP')
+        frames(220)
+        for p in range(1, PADS + 1): put(p, 'UP+CROSS')
+        frames(30)
+        for p in range(1, PADS + 1): put(p, 'UP')
+        k += 1
+        if k in (1, 3, 6): shot(f'e{n}-race-{k}'); say(f'event {n}: %.1f new pictures a second, one every %.2f VBlanks' % pictures_a_second())
+        for p in range(1, PADS + 1): put(p)
+        press('TRIANGLE', after=60)                                                       # past the replay
+    say(f'event {n} left after {time.time() - t0:.0f} s, {(frame() - f0) / (time.time() - t0):.2f} VBlanks a second, {sound()[0] - gaps0} sound gap(s), screen "{screen()}"')
+events = 0; last = None; same_screen = 0; steps_left = 300
+while steps_left:
+    steps_left -= 1; s = screen()
+    if s == '':
+        if racing(): events += 1; play(events); last = None
+        else: frames(60)
+        continue
+    if s == 'main' and events: break
+    same_screen = same_screen + 1 if s == last else 0; last = s
+    if same_screen < 2: say(f'screen "{s}"'); shot(f'e{events}-screen')
+    if same_screen > 25: shot('stuck'); fail(f'the screen "{s}" does not go on')
+    press('CROSS', port=2 if PADS == 2 and same_screen % 3 == 2 else 1, after=150)
+shot('end'); say(f'{events} event(s), screen "{screen()}"')
+report(); print('sound gaps in all:', sound()[0], 'dropped:', sound()[1])
+if not events or screen() != 'main': fail('the main menu was not reached after the events')
+print('MODE OK', MODE, events)

@@ -5,6 +5,7 @@
 #   routes  generate and build Europe, save options, load them after a restart, a whole race (Europe)
 #   events  Big Air on each disc, to its results, with the number of new pictures a second
 #   tour    Europe: the other events (EVENTS="0 1 2 4": down hill, slope style, half pipe, CBX), each up to LIMIT seconds
+#   modes   Europe: two players in one event, then a tournament to its end (MODES="two" or "tourney" for one of them)
 #   vram    the video memory and the memory at a few places, for the study of the textures (Europe)
 #   hd      Europe (DISC=2: America): make the HD pack from the disc (with the AI), then the same menus and run without and with it
 #   film    Europe, measure build, HD, 4x: 30 seconds down the mountain for the film (SEEDS, EVERY, EVENT)
@@ -50,6 +51,9 @@ case "$1" in
     rm -rf logs/ram logs/nopack; mkdir -p logs/nopack/cb4-texture-replacements
     echo "; made by cb4_hdpack.py version=1 passes=2" > logs/nopack/Hashes.ini; python3 -c "import sys; sys.path.insert(0,'tools/assets'); import dualpass as d; d.png('logs/nopack/cb4-texture-replacements/00000000-00000000.png',4,4,bytes(64))"
     DISC=1 run vram env GAME_HD=logs/nopack tools/run/run.sh build-measure tools/run/vram.py; grep -E "uploads|reached|FAIL|unknown|hd|pack" logs/farm-vram.txt logs/game.log | tail -20 ;;
+  modes)
+    run gen1 tools/run/generate.sh && run build1 tools/run/build.sh || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
+    for m in ${MODES:-two tourney}; do MODE=$m run $m tools/run/run.sh build-release tools/run/route_modes.py; grep -E 'screen|event|MODE|unknown|gaps' logs/farm-$m.txt | cut -c1-200; done ;;
   hd)
     D=${DISC:-1}; I=ISO; [ $D = 2 ] && I=ISO/USA
     DISC=$D run gen$D tools/run/generate.sh && DISC=$D run build$D tools/run/build.sh || { tail -20 logs/farm-gen$D.txt logs/farm-build$D.txt; exit 1; }
