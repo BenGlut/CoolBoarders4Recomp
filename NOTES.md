@@ -41,10 +41,14 @@
   with its pause menu.
 - Save (Europe): options menu, SAVE OPTIONS, "Save records&options file?", a block of card 1, "Saved successfully". At the next start the game loads it
   by itself ("Records & options autoloaded") and waits for CROSS. The card file holds BESCES-02283.
+- Save (USA): the same, BASCUS-94559, read back after a restart.
+- Big Air, both discs: the jump, the finish gate, the replay screen (CROSS replays, TRIANGLE goes on). The OpenGL and software renderers draw the same
+  pictures there. No sound gap with OpenGL.
+- Down hill, Europe, 7 minutes without steering: no unknown code, no sound gap; the rider ends up stuck in a gully and never reaches the finish.
 - Screen shown by the front end: a pointer at 0x800D5D98 (Europe) and 0x800D62B0 (USA), see `tools/run/cb4.py`.
 
 To check:
-- The first race walk had 4 sound underruns in the race; cause unknown (`tools/run/route_race.py` writes the time of each).
+- The first race walk had 4 sound underruns in the race; none in the 7-minute run or in Big Air since (`tools/run/route_race.py` writes the time of each).
 - In two pictures of that walk, at 0:26 and 0:27 of the race, a tree close to the camera and the left edge are drawn as large blocks. Not yet
   compared with the software renderer.
 
@@ -55,7 +59,7 @@ turns of players 3 and 4 not yet). The kit declares 2 players.
 
 ## Plan to 0.1.0
 
-1. A whole race to its results, then the same routes on the American disc.
+1. A whole event to its results on both discs (a down hill needs a route that steers).
 2. Pictures a second in a race on both discs; that decides which disc the texts recommend (expected: the American one, 30 against 25).
 3. The two points above (sound, blocks), then 30 minutes of play (FARM.md 4c).
 4. DualPass HD textures made from the player's own disc (C29, C42): find the pictures in CD.DAT.
