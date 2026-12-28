@@ -48,7 +48,7 @@ case "$1" in
     s=$(date +%s); run pack python3 tools/assets/cb4_hdpack.py ISO/*.cue --out build-hdpack/pack --ai || exit 1
     echo "pack in $(($(date +%s) - s)) s, $(du -sh build-hdpack/pack/cb4-texture-replacements | cut -f1), $(ls build-hdpack/pack/cb4-texture-replacements | wc -l | tr -d ' ') files"; tail -6 logs/farm-pack.txt | cut -c1-200
     run nohd env DISC=1 IR=4x tools/run/run.sh build-release tools/run/route_hd.py; rm -rf logs/kept/sd; cp -R logs/kept/1-route_hd logs/kept/sd
-    run hd env DISC=1 IR=4x GAME_HD=build-hdpack/pack tools/run/run.sh build-release tools/run/route_hd.py; grep -E "textured|replacement_count|FAIL|unknown|HD ROUTE" logs/farm-hd.txt | cut -c1-400 ;;
+    rm -rf logs/stills; run hd env DISC=1 IR=4x GAME_HD=build-hdpack/pack tools/run/run.sh build-release tools/run/route_hd.py; grep -E "textured|replacement_count|FAIL|unknown|HD ROUTE" logs/farm-hd.txt | cut -c1-400 ;;
   film)   # Europe, HD on, 4x: SEEDS (default 4) runs down the mountain; EVERY=150 for a look at a seed, 1 for the film
     DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh measure || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
     run pack python3 tools/assets/cb4_hdpack.py ISO/*.cue --out build-hdpack/pack --ai || exit 1

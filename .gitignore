@@ -97,6 +97,8 @@ starvation_dump.jsonl
 /logs/
 /remote/
 /saves-test/
+# pictures and films of the game for the site, never in the repository
+/hero/
 *.sbi
 /generated-disc[0-9]/
 /disc[0-9]

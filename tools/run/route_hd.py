@@ -13,6 +13,8 @@ def place(name):
     global old
     frames(100); shot(('hd-' if ON else 'sd-') + name)
     if not ON: return
+    os.makedirs(f'{W}/logs/stills', exist_ok=True)                                        # the picture at the internal resolution, for the page of the game
+    if not call('screenshot_hires', path=f'{W}/logs/stills/{name}.png').get('ok'): say(name, 'no picture at the internal resolution')
     old = read(); frames(100); now = read(); d = [a - b for a, b in zip(now, old)]; miss = {}
     for y in range(0, 512, 8):
         for x in range(0, 1024, 8):
