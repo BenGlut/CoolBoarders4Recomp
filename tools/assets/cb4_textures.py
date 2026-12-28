@@ -31,6 +31,7 @@ class Disc:
             n = root[p]
             if not n: p = (p // 2048 + 1) * 2048; continue
             self.files[root[p + 33:p + 33 + root[p + 32]].decode('latin1').split(';')[0]] = u32(root, p + 2), u32(root, p + 10); p += n
+        self.american = any(k.startswith('SCUS') for k in self.files)      # its sheets of letters are laid out differently
     def sector(self, n): self.f.seek(n * 2352); s = self.f.read(2352); return s[24:2072] if len(s) == 2352 and s[15] == 2 else s[16:2064]
     def read(self, lba, size): return b''.join(self.sector(lba + i) for i in range((size + 2047) // 2048))[:size]
 
