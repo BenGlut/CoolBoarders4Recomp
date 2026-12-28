@@ -8,6 +8,22 @@
 </p>
 
 <p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/cool-boarders-4/"><img src="docs/readme/site.svg" width="460" alt="Visit the game page: videos, features and install guide"></a>
+</p>
+
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/cool-boarders-4/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/cool-boarders-4/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/cool-boarders-4/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
+  <a href="https://discord.gg/Ad9BwSzctP"><img src="docs/readme/discord.svg" height="44" alt="Join the Discord"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/BenGlut/CoolBoarders4Recomp/releases/latest"><img src="https://img.shields.io/github/v/release/BenGlut/CoolBoarders4Recomp?label=version&color=e8820c" alt="Latest version"></a>
+  <a href="https://github.com/BenGlut/CoolBoarders4Recomp/releases"><img src="https://img.shields.io/github/downloads/BenGlut/CoolBoarders4Recomp/total?color=555" alt="Downloads"></a>
+</p>
+
+<p align="center">
   <img src="docs/readme/hero.webp" alt="A rider goes down a snowy mountain past two others, a wooden cabin and frosted trees" width="760">
 </p>
 
@@ -63,8 +79,14 @@ macOS (Apple Silicon), Windows 10 / 11 (64-bit) and Linux (x64): take the zip of
 
 ### 2. Have your disc image ready
 
-You need your disc as a `.cue` file with its `.bin` file: the European disc, **SCES-02283**, or the American one,
-**SCUS-94559**. To make an image from your own disc, use [redumper](https://github.com/superg/redumper) with a CD drive.
+One of these two discs, as a `.cue` file with its `.bin` file beside it:
+
+| Disc | Number on the disc | Name of the image | Program to open in step 4 |
+|---|---|---|---|
+| Europe | **SCES-02283** | `Cool Boarders 4 (Europe)` | `Cool_Boarders_4_Europe` |
+| America | **SCUS-94559** | `Cool Boarders 4 (USA)` | `Cool_Boarders_4_USA` |
+
+To make an image from your own disc, use [redumper](https://github.com/superg/redumper) with a CD drive.
 
 ### 3. Install the build tools (once)
 
@@ -74,7 +96,7 @@ The game is compiled on your computer, so it needs a C compiler and a few tools.
 |---|---|
 | **macOS** | Open **Terminal** and run the two lines below. The first one opens an Apple installer: click *Install*. The second needs [Homebrew](https://brew.sh). |
 | **Windows** | Nothing: the kit fetches its own tools. |
-| **Linux** | Install `cmake`, `ninja`, `python3` (3.11 or newer) and `gcc`/`g++` (or `clang`) from your package manager. |
+| **Linux** | Debian or Ubuntu: run the last block below. Other systems: the same packages from your package manager (`python3` 3.11 or newer). |
 
 ```bash
 xcode-select --install
@@ -82,6 +104,13 @@ xcode-select --install
 
 ```bash
 brew install cmake ninja python
+```
+
+```bash
+sudo apt install build-essential cmake ninja-build pkg-config python3 zlib1g-dev \
+  libgl1-mesa-dev libopengl0 libx11-dev libxext-dev libxrandr-dev libxcursor-dev \
+  libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev \
+  wayland-protocols libdecor-0-dev libasound2-dev libpulse-dev libudev-dev
 ```
 
 ### 4. Start the game and let it build itself
