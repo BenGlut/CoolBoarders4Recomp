@@ -5,6 +5,7 @@
 #   routes  generate and build Europe, save options, load them after a restart, a whole race (Europe)
 #   events  Big Air on each disc, to its results, with the number of new pictures a second
 #   vram    the video memory and the memory at a few places, for the study of the textures (Europe)
+#   hd      Europe: make the HD pack from the disc (with the AI), then the same menus and run without and with it
 #   look    generate and build, then the Europe menus: options, four pads, into a race; pictures in logs/kept, memory in logs/ram
 cd "$(dirname "$0")/../.." || exit 1; mkdir -p logs
 C=psxrecomp/recompiler/build/CMakeCache.txt; [ ! -f $C ] || grep -q "CMAKE_HOME_DIRECTORY:INTERNAL=$PWD/" $C || rm -rf psxrecomp/recompiler/build    # copied from another computer
@@ -40,6 +41,12 @@ case "$1" in
     rm -rf logs/ram logs/nopack; mkdir -p logs/nopack/cb4-texture-replacements
     echo "; made by cb4_hdpack.py version=1 passes=2" > logs/nopack/Hashes.ini; python3 -c "import sys; sys.path.insert(0,'tools/assets'); import dualpass as d; d.png('logs/nopack/cb4-texture-replacements/00000000-00000000.png',4,4,bytes(64))"
     DISC=1 run vram env GAME_HD=logs/nopack tools/run/run.sh build-measure tools/run/vram.py; grep -E "uploads|reached|FAIL|unknown|hd|pack" logs/farm-vram.txt logs/game.log | tail -20 ;;
+  hd)
+    DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
+    s=$(date +%s); run pack python3 tools/assets/cb4_hdpack.py ISO/*.cue --out build-hdpack/pack --ai || exit 1
+    echo "pack in $(($(date +%s) - s)) s, $(du -sh build-hdpack/pack/cb4-texture-replacements | cut -f1), $(ls build-hdpack/pack/cb4-texture-replacements | wc -l | tr -d ' ') files"; tail -6 logs/farm-pack.txt | cut -c1-200
+    run nohd env DISC=1 tools/run/run.sh build-release tools/run/route_hd.py
+    run hd env DISC=1 GAME_HD=build-hdpack/pack tools/run/run.sh build-release tools/run/route_hd.py; grep -E "textured|replacement_count|FAIL|unknown|HD ROUTE" logs/farm-hd.txt | cut -c1-400 ;;
   *) echo "first, look, routes or events"; exit 2 ;;
 esac
 exit $bad
