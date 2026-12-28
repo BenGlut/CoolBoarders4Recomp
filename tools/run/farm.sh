@@ -3,6 +3,7 @@
 # logs/kept/<DISC>-<script>, the reports in logs/farm-*.txt. DISCS="1" or "2" in front limits the job to one edition.
 #   first   generate and build, then 4 minutes of START and CROSS from power-on
 #   routes  generate and build Europe, save options, load them after a restart, a whole race (Europe)
+#   events  Big Air in Europe (window and software renderer, to compare), then save, load and Big Air on the USA disc
 #   look    generate and build, then the Europe menus: options, four pads, into a race; pictures in logs/kept, memory in logs/ram
 cd "$(dirname "$0")/../.." || exit 1; mkdir -p logs
 C=psxrecomp/recompiler/build/CMakeCache.txt; [ ! -f $C ] || grep -q "CMAKE_HOME_DIRECTORY:INTERNAL=$PWD/" $C || rm -rf psxrecomp/recompiler/build    # copied from another computer
@@ -27,6 +28,14 @@ case "$1" in
     rm -rf saves-test
     DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
     for s in save load race; do DISC=1 run route-$s tools/run/run.sh build-release tools/run/route_$s.py; grep -E "cards with|sound|VBlanks|unknown|FAIL|screen" logs/farm-route-$s.txt | cut -c1-300 | tail -14; done ;;
-  *) echo "first, look or routes"; exit 2 ;;
+  events)
+    rm -rf saves-test
+    DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
+    DISC=1 run air tools/run/run.sh build-release tools/run/route_race.py
+    DISC=1 run air-software env RENDERER=software tools/run/run.sh build-release tools/run/route_race.py
+    DISC=2 run gen2 tools/run/generate.sh && DISC=2 run build2 tools/run/build.sh || { tail -20 logs/farm-gen2.txt logs/farm-build2.txt; exit 1; }
+    for s in save load race; do DISC=2 run usa-$s tools/run/run.sh build-release tools/run/route_$s.py; done
+    for f in air air-software usa-save usa-load usa-race; do echo "== $f"; grep -E "cards with|sound|VBlanks|unknown|FAIL|screen|reached" logs/farm-$f.txt | cut -c1-250 | tail -16; done ;;
+  *) echo "first, look, routes or events"; exit 2 ;;
 esac
 exit $bad

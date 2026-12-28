@@ -42,7 +42,7 @@ fi
 G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; free_port; }; restore; hd_off' EXIT
 start() {                                   # 0 = the game runs and its debug server listens
   echo "window: $1"
-  ( cd "$DIR" && exec ./$EXE --no-launcher "$1" --game $CFG --disc "$W/$CUE" --memcard-dir "$W/saves-test" --debug-port 4389 ) > logs/game.log 2>&1 &
+  ( cd "$DIR" && exec ./$EXE --no-launcher "$1" ${RENDERER:+--renderer "$RENDERER"} --game $CFG --disc "$W/$CUE" --memcard-dir "$W/saves-test" --debug-port 4389 ) > logs/game.log 2>&1 &
   G=$!
   for _ in $(seq 120); do listening && return 0; kill -0 $G 2>/dev/null || return 1; sleep 0.5; done
   return 1
@@ -55,5 +55,5 @@ if ! start "$MODE"; then
 fi
 "$PY" "$SCRIPT" "$@"; RC=$?
 # The next run empties logs/shots: this run's pictures stay in logs/kept/<edition>-<script> until the same script runs again.
-KEEP="logs/kept/$DISC-$(basename "$SCRIPT" .py)"; rm -rf "$KEEP"; mkdir -p logs/kept; cp -R logs/shots "$KEEP"
+KEEP="logs/kept/$DISC-$(basename "$SCRIPT" .py)${RENDERER:+-$RENDERER}"; rm -rf "$KEEP"; mkdir -p logs/kept; cp -R logs/shots "$KEEP"
 tail -20 logs/game.log; exit $RC

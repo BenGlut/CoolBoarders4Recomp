@@ -14,9 +14,12 @@ def screen():
     if not 0x800AB000 <= p < 0x800E0000: return ''
     return next((n for n, a in SCREEN.items() if a == p), f'{p:08x}')
 def at(name): return lambda: screen() == name
+_gone = [None]
 def racing():
-    """Europe only so far: the front end is gone and three words of the program say 1 (0 in every menu captured)."""
-    return screen() == '' and all(u32(a) == 1 for a in (0x80073ABC, 0x80073CC0, 0x8007438C))
+    """The front end has been gone for 300 frames: the game is in an event."""
+    if screen() != '': _gone[0] = None; return False
+    f = frame(); _gone[0] = f if _gone[0] is None else _gone[0]
+    return f - _gone[0] >= 300
 def sound():
     o = call('audio_stats').get('out', {}); return o.get('underruns', 0), o.get('overflow_drops', 0)
 def stamp(): return time.strftime('%H:%M:%S')
