@@ -38,7 +38,7 @@ case "$1" in
   vram)
     DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
     rm -rf logs/ram logs/nopack; mkdir -p logs/nopack/cb4-texture-replacements
-    echo "; made by cb4_hdpack.py version=1 passes=1" > logs/nopack/Hashes.ini; : > logs/nopack/cb4-texture-replacements/none
+    echo "; made by cb4_hdpack.py version=1 passes=2" > logs/nopack/Hashes.ini; : > logs/nopack/cb4-texture-replacements/none
     DISC=1 run vram env GAME_HD=logs/nopack tools/run/run.sh build-release tools/run/vram.py; grep -E "uploads|reached|FAIL|unknown|hd|pack" logs/farm-vram.txt logs/game.log | tail -20 ;;
   *) echo "first, look, routes or events"; exit 2 ;;
 esac
