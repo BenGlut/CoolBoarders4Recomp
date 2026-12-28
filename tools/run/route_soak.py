@@ -7,6 +7,7 @@ from cb4 import *
 MINUTES = int(os.environ.get('SOAK_MIN', '30')); EVENT = int(os.environ.get('EVENT', '3'))
 def host(): a = call('audio_stats'); return a.get('host', {}), a.get('out', {})
 rows = []; events = 0
+print('audio at the start:', {k: v for k, v in call('audio_stats').items() if k != 'taps'})
 def minute():
     global mark
     if time.time() - mark[0] < 60: return
@@ -26,6 +27,7 @@ while time.time() - start < MINUTES * 60:
     if screen() != '': events += 1; shot(f'event-{events:02d}-end'); say(f'event {events} left, screen "{screen()}"')
     minute()
 report()
+print('audio at the end:', {k: v for k, v in call('audio_stats').items() if k != 'taps'})
 bad = [r for r in rows if r['gaps'] or r['vblanks'] < (58 if DISC == 2 else 48)]
 print(f'{events} events in {MINUTES} minutes; minutes with a gap or below speed: {len(bad)}', bad[:3])
 if bad: fail('a gap or a slow minute')

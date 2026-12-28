@@ -36,6 +36,6 @@ if [ "$MODE" = play ]; then
 else
   setup 1 || exit 1
   DISC=1 run soak env PLAYER_VIDEO=1 SOAK_MIN="${SOAK_MIN:-30}" "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/route_soak.py"
-  grep -E "events in|SOAK|FAIL|unknown|minute" "$OUT/soak.txt" | cut -c1-200 | tail -40
+  grep -E "audio at|events in|SOAK|FAIL|unknown|minute" "$OUT/soak.txt" | cut -c1-200 | tail -40
 fi
 exit $bad
