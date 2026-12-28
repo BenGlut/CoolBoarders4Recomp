@@ -1,4 +1,4 @@
-# Cool Boarders 4 (Europe (PAL), SCES-02283): self-compile setup host on the kit framework.
+# Cool Boarders 4 (PAL, European SCES-02283 and American SCUS-94559): self-compile setup host on the kit framework.
 # The game C comes from the player's own disc (psxrecomp_cli.py generate) and is never committed.
 cmake_minimum_required(VERSION 3.20)
 set(PSXRECOMP_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/psxrecomp" CACHE PATH "Path to psxrecomp")
@@ -22,31 +22,57 @@ if(NOT PSX_BUILD_MODE AND NOT PSX_DEBUG_TOOLS)
     set(PSX_BUILD_MODE release)
 endif()
 
-# Code that the game loads later (overlays) is translated ahead of time when aot/overlays.json lists it.
-set(_overlays)
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/aot/overlays.json")
-    set(_overlays GAME_OVERLAY_STATIC_C "${CMAKE_CURRENT_SOURCE_DIR}/generated/overlays_static.c")
-endif()
+# Two programs from one project, one per edition of the disc: Europe (game.toml) and USA (its config is named after its program, which is how
+# the runtime finds it). They share the build folder, the settings and the saves: psxrecomp docs/config_schema.md, "Several programs in one set".
+# A player owns one disc: a program whose disc was not read is left out of the build (PSXRECOMP_REQUIRE_GAME_C). With no C at all, both stay, and
+# the framework's own error says what is missing. Same way as the Resident Evil 2 project's.
+file(GLOB _cb4_read "${CMAKE_CURRENT_SOURCE_DIR}/generated*/*_dispatch.c")
+# cb4_program(<edition> <number> <config> <boot program>): everything else follows from these four. Number 1 writes to generated/, n to generated-disc<n>/.
+function(cb4_program edition number config boot)
+    set(exe "Cool_Boarders_4_${edition}")
+    set(target psx-runtime)
+    set(out generated)
+    set(recipe aot/overlays.json)
+    if(number GREATER 1)
+        string(TOLOWER "psx-runtime-${edition}" target)
+        set(out "generated-disc${number}")
+        set(recipe "aot/overlays-disc${number}.json")
+    endif()
+    if(PSXRECOMP_REQUIRE_GAME_C AND _cb4_read AND NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${out}/${boot}_dispatch.c")
+        message(STATUS "Cool Boarders 4: ${exe} is left out, its disc was not read yet")
+        return()
+    endif()
+    # Code that the game loads later (overlays) is translated ahead of time when the recipe lists it.
+    set(_overlays)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${recipe}")
+        set(_overlays GAME_OVERLAY_PROFILE "${CMAKE_CURRENT_SOURCE_DIR}/${recipe}" GAME_OVERLAY_STATIC_C "${CMAKE_CURRENT_SOURCE_DIR}/${out}/overlays_static.c")
+    endif()
+    psxrecomp_add_game_runtime(${target}
+        PRELOADED_MODS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mods/preloaded"
+        ENABLE_SETUP_WIZARD
+        TCP_DEBUG_RELEASE       # opens no port by itself: only PSX_DEBUG_SERVER=1 or the TCP Debug Server mod, for the tests of a kit
+        WINDOW_TITLE "Cool Boarders 4 - ${edition}"
+        EXE_NAME "${exe}"
+        DEFAULT_GAME_CONFIG_PATH "${config}"
+        MAX_PLAYERS 2
+        APP_ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/psxrecomp.ico"
+        # The overlay entries must stay before CODEGEN_SETUP_SOURCES (multi-value).
+        ${_overlays}
+        GEN_MARKER "${out}/${boot}_dispatch.c"
+        GEN_FULL_GLOB "${out}/${boot}_full_*.c"
+        CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/codegen_setup.c"
+    )
+    # what codegen_setup.c has to know of this edition
+    target_compile_definitions(${target} PRIVATE "CB4_EDITION=\"${edition}\"" "CB4_CONFIG=\"${config}\"" "CB4_TARGET=\"${target}\""
+        "CB4_MARKER=\"${out}/${boot}_dispatch.c\"")
+    foreach(_cfg ${config} game_options.toml)
+        add_custom_command(TARGET ${target} POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${CMAKE_CURRENT_SOURCE_DIR}/${_cfg}" "$<TARGET_FILE_DIR:${target}>/${_cfg}"
+            VERBATIM)
+    endforeach()
+endfunction()
 
-psxrecomp_add_game_runtime(psx-runtime
-    PRELOADED_MODS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mods/preloaded"
-    ENABLE_SETUP_WIZARD
-    TCP_DEBUG_RELEASE       # opens no port by itself: only PSX_DEBUG_SERVER=1 or the TCP Debug Server mod, for the tests of a kit
-    WINDOW_TITLE "Cool Boarders 4"
-    EXE_NAME "Cool_Boarders_4"
-    DEFAULT_GAME_CONFIG_PATH "game.toml"
-    MAX_PLAYERS 2
-    APP_ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/psxrecomp.ico"
-    # The overlay entry must stay before CODEGEN_SETUP_SOURCES (multi-value).
-    ${_overlays}
-    GEN_MARKER "generated/SCES_022.83_dispatch.c"
-    GEN_FULL_GLOB "generated/SCES_022.83_full_*.c"
-    CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/codegen_setup.c"
-)
-
-foreach(_cfg game.toml game_options.toml)
-    add_custom_command(TARGET psx-runtime POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            "${CMAKE_CURRENT_SOURCE_DIR}/${_cfg}" "$<TARGET_FILE_DIR:psx-runtime>/${_cfg}"
-        VERBATIM)
-endforeach()
+# One line per disc. What else a new disc needs: NOTES.md, "To add a disc".
+cb4_program(Europe 1 game.toml SCES_022.83)
+cb4_program(USA    2 Cool_Boarders_4_USA.game.toml SCUS_945.59)

@@ -83,11 +83,15 @@ jobs:
           set -euo pipefail
           Z="$(ls dist/*.zip)"
           unzip -Z1 "${Z}" > kit-files.txt
-          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Cool Boarders 4 \(Europe\).*\.(bin|cue)$|(^|/)(989STUDI\.STR|CD\.DAT|DUMMY\.STR|FRONTEND\.BIN|IM\.STR|INTRO\.STR|MOVIE\.BIN|SCES_022\.83)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
+          if grep -E -i '^generated(-disc[0-9])?/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Cool Boarders 4 \([^)]+\).*\.(bin|cue)$|(^|/)(989STUDI\.STR|CD\.DAT|DUMMY\.STR|FRONTEND\.BIN|IM\.STR|INTRO\.STR|MOVIE\.BIN|S[CL][EU]S_[0-9]{3}\.[0-9]{2})$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
             echo "::error::kit contains disc-derived or per-user files"
             exit 1
           fi
-          grep -q '^Cool_Boarders_4$' kit-files.txt
+          grep -q '^Cool_Boarders_4_Europe$' kit-files.txt
+          for f in Cool_Boarders_4_*.game.toml; do      # the programs of the other editions
+            grep -q "^${f%.game.toml}\$" kit-files.txt
+            grep -q "^$f\$" kit-files.txt
+          done
           # The first-run page asks for a retail BIOS when this file is missing.
           grep -q '^bios/openbios.bin$' kit-files.txt
 
@@ -178,11 +182,15 @@ jobs:
           set -euo pipefail
           Z="$(ls dist/*.zip)"
           python -c "import sys, zipfile; print(chr(10).join(zipfile.ZipFile(sys.argv[1]).namelist()))" "${Z}" | tr -d '\r' > kit-files.txt
-          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Cool Boarders 4 \(Europe\).*\.(bin|cue)$|(^|/)(989STUDI\.STR|CD\.DAT|DUMMY\.STR|FRONTEND\.BIN|IM\.STR|INTRO\.STR|MOVIE\.BIN|SCES_022\.83)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
+          if grep -E -i '^generated(-disc[0-9])?/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Cool Boarders 4 \([^)]+\).*\.(bin|cue)$|(^|/)(989STUDI\.STR|CD\.DAT|DUMMY\.STR|FRONTEND\.BIN|IM\.STR|INTRO\.STR|MOVIE\.BIN|S[CL][EU]S_[0-9]{3}\.[0-9]{2})$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
             echo "::error::kit contains disc-derived or per-user files"
             exit 1
           fi
-          grep -q '^Cool_Boarders_4.exe$' kit-files.txt
+          grep -q '^Cool_Boarders_4_Europe.exe$' kit-files.txt
+          for f in Cool_Boarders_4_*.game.toml; do      # the programs of the other editions
+            grep -q "^${f%.game.toml}.exe\$" kit-files.txt
+            grep -q "^$f\$" kit-files.txt
+          done
           # The first-run page asks for a retail BIOS when this file is missing.
           grep -q '^bios/openbios.bin$' kit-files.txt
 
@@ -252,11 +260,15 @@ jobs:
           set -euo pipefail
           Z="$(ls dist/*.zip)"
           unzip -Z1 "${Z}" > kit-files.txt
-          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Cool Boarders 4 \(Europe\).*\.(bin|cue)$|(^|/)(989STUDI\.STR|CD\.DAT|DUMMY\.STR|FRONTEND\.BIN|IM\.STR|INTRO\.STR|MOVIE\.BIN|SCES_022\.83)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
+          if grep -E -i '^generated(-disc[0-9])?/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Cool Boarders 4 \([^)]+\).*\.(bin|cue)$|(^|/)(989STUDI\.STR|CD\.DAT|DUMMY\.STR|FRONTEND\.BIN|IM\.STR|INTRO\.STR|MOVIE\.BIN|S[CL][EU]S_[0-9]{3}\.[0-9]{2})$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
             echo "::error::kit contains disc-derived or per-user files"
             exit 1
           fi
-          grep -q '^Cool_Boarders_4$' kit-files.txt
+          grep -q '^Cool_Boarders_4_Europe$' kit-files.txt
+          for f in Cool_Boarders_4_*.game.toml; do      # the programs of the other editions
+            grep -q "^${f%.game.toml}\$" kit-files.txt
+            grep -q "^$f\$" kit-files.txt
+          done
           # The first-run page asks for a retail BIOS when this file is missing.
           grep -q '^bios/openbios.bin$' kit-files.txt
 

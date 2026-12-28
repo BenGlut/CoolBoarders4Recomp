@@ -1,0 +1,58 @@
+# Made by psxrecomp's probe_disc.py from the owner's disc (shared/new_port.py). What the study finds is added by hand, with its reason.
+
+[game]
+name = "Cool Boarders 4"
+id = "SCUS-94559"
+players = 2
+exe = "disc2/SCUS_945.59"
+disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+# Two editions, a program on each (psxrecomp docs/config_schema.md, "Several programs in one set"): 1 = Europe (game.toml), 2 = USA (this file).
+# A player needs one of them.
+discs = ["disc/game.cue", "disc2/game.cue"]
+disc_serials = ["SCES-02283", "SCUS-94559"]
+program_discs = [2]
+load_address = "0x80010000"
+entry_pc = "0x8005A220"
+text_size = "0x00063800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc2"
+bin_name = "Cool Boarders 4 (USA).bin"
+cue_name = "Cool Boarders 4 (USA).cue"
+boot_exe = "SCUS_945.59"
+known_sizes = [228329808]
+known_md5 = [
+  "0db300017b85779a26f560a128bddd3f",
+]
+known_sha1 = [
+  "ddb7cafe3ede89e0b8c75859bb6c6a54c3b84666",
+]
+known_crc32 = [
+  "1ad3a019",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs-disc2.txt"
+out_dir = "generated-disc2"
+strict = true
+
+[runtime]
+window_title = "Cool Boarders 4 Recompiled (USA)"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "bfe4652311bdd53a165079996c40761c078e3c9ddc502e0c7a4f1b29756c823f"

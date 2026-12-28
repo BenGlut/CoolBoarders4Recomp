@@ -6,6 +6,11 @@ id = "SCES-02283"
 players = 2
 exe = "disc/SCES_022.83"
 disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+# Two editions, a program on each (psxrecomp docs/config_schema.md, "Several programs in one set"): 1 = Europe (game.toml), 2 = USA.
+# A player needs one of them.
+discs = ["disc/game.cue", "disc2/game.cue"]
+disc_serials = ["SCES-02283", "SCUS-94559"]
+program_discs = [1]
 load_address = "0x80010000"
 entry_pc = "0x8005A594"
 text_size = "0x00063800"

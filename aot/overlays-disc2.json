@@ -1,0 +1,23 @@
+{
+ "schema": "psxrecomp AOT methods v1",
+ "game_id": "SCUS-94559",
+ "_comment": [
+  "Two code files of the disc, loaded whole at 0x800AB000, one at a time, above the program (which ends at 0x80073800).",
+  "Found 2026-12-28: only these two files hold code (tools/study/scan_code.py; CD.DAT holds data), and the base that makes their jal",
+  "targets fall on function starts is 0x800AB000 (91 and 21 hits, the next best 3 and 1)."
+ ],
+ "disc_hashes": {
+  "sha256": "b29b0e2733cf2be65217d45d59072e65261698b1efa59b6c738c36828a8db65c"
+ },
+ "images": [
+  {
+   "method": "fixed_address_files",
+   "load_addr": "0x800AB000",
+   "allow_missing": true,
+   "files": [
+    "FRONTEND.BIN",
+    "MOVIE.BIN"
+   ]
+  }
+ ]
+}
