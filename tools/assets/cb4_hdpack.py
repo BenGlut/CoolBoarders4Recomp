@@ -9,9 +9,9 @@ game data. The two passes are explained in dualpass.py (common to several ports)
 
 Files read by psxrecomp: Hashes.ini + cb4-texture-replacements/TTTTTTTT-PPPPPPPP.png, T = CRC-32 of what the game sends to the video memory, P = CRC-32
 of the palette."""
-import os, sys, zlib
+import os, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cb4_textures as t, dualpass as d
+import cb4_rects as r, cb4_textures as t, dualpass as d
 VERSION = 1      # raise it when the pictures change: the launcher then makes the pack again
 PIECE = 256      # a large picture is cut into pieces that the AI's pages can hold; each piece sees what lies around it
 
@@ -26,6 +26,18 @@ def tile(px, pal, w, h):
     col = [pal[i] for i in px]; ys, xs = d.around(w, h, *d.opposite(col, w, h))
     return d.Art(w, h, px, pal, [col[y * w + x] for y in ys for x in xs], d.PAD, flat=False)
 
+def rects(s, sheet, table, block, add):
+    """letters and icons: each rectangle with its own palette, taken from the sheet or from the palette block"""
+    W = s.words * 2
+    for mode, at, x, y, w, h in table:
+        per = 4 if mode == 0 else 2
+        if x + w > s.words * per or y + h > s.h: continue
+        pal = struct.unpack_from('<%dH' % (16 if mode == 0 else 256), block, at * 2)
+        if mode == 0: px = bytes(s.data[(y + j) * W + i // 2] >> (i & 1) * 4 & 15 for j in range(h) for i in range(x, x + w))
+        else: px = b''.join(s.data[(y + j) * W + x:(y + j) * W + x + w] for j in range(h))
+        if any(pal[v] for v in set(px)):
+            sheet['put'].setdefault((mode, pal), {})[x, y, w, h] = add((w, h, px, pal), lambda: d.Art(w, h, px, pal, small=min(w, h) < 12))
+
 def read(source, only, say):
     arts, known, sheets = [], {}, {}; say(.1, 'Reading the disc')
     def add(key, make):
@@ -35,6 +47,9 @@ def read(source, only, say):
         if only and s.kind not in only.split(','): continue
         crc = zlib.crc32(s.data); W = s.words * 2; full = s.data
         sheet = sheets.setdefault(crc, dict(w=s.words, h=s.h, data=s.data, put={}))
+        if s.kind == 'ui': rects(s, sheet, r.UI, s.data, add); continue
+        if s.kind == 'hud': rects(s, sheet, r.HUD, s.block, add); rects(s, sheet, r.HUD_OWN, s.data, add); continue
+        if s.kind == 'tiles': rects(s, sheet, r.TILES, s.data, add)
         for pal in s.palettes:
             if (1, pal) in sheet['put']: continue
             put = sheet['put'][1, pal] = {}
@@ -58,4 +73,4 @@ def read(source, only, say):
 
 if __name__ == '__main__':
     d.run(d.Tool('Cool Boarders 4', 'cb4_hdpack.py', VERSION, 'cb4-texture-replacements', read, __doc__, few=300,
-                 only=('--only', 'only these kinds of picture, for a test: rider,background,tiles,panorama')))
+                 only=('--only', 'only these kinds of picture, for a test: rider,background,tiles,panorama,ui,hud')))

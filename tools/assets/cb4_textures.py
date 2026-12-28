@@ -8,12 +8,15 @@ Everything sits in CD.DAT: a table of u32 offsets (71 members), then the members
                 512 x 240 dots), each after its palette (0, 511, 256 x 1).
   members 1-69  some are packed (u32 size packed, u32 size unpacked, zlib without its check). Those with two entries whose first is (0, 0, 64, 250)
                 are riders: a picture of 128 x 250 dots, then rows of 384 colours, the first 256 of each being a palette for it. The long file of the
-                mountains holds riders too, unpacked: the ones each mountain brings."""
-import collections, os, re, struct, zlib
+                mountains holds riders too, unpacked: the ones each mountain brings.
+The sheets of letters and icons (front end: 753 x 257 words at (256, 256); in a run: (896, 0, 128 x 250) and its palettes (640, 255, 384 x 1)) take a
+different palette for each rectangle: see cb4_rects.py."""
+import array, collections, operator, os, random, re, struct, sys, zlib
 u16 = lambda b, o: struct.unpack_from('<H', b, o)[0]
 u32 = lambda b, o: struct.unpack_from('<I', b, o)[0]
-# data: the bytes the game sends to the video memory in one go; words x h of 16 bits; palettes: tuples of 256 colours, one picture in each
-Sheet = collections.namedtuple('Sheet', 'kind words h data palettes')
+# data: the bytes the game sends to the video memory in one go; words x h of 16 bits; palettes: tuples of 256 colours, one picture in each.
+# block: the palette block that goes with a sheet of icons (HUD)
+Sheet = collections.namedtuple('Sheet', 'kind words h data palettes block', defaults=(None,))
 
 class Disc:
     def __init__(self, path):
@@ -44,19 +47,41 @@ def records(big, x, y, w, h):
 
 def colours(b, o): return struct.unpack_from('<256H', b, o)
 
+def palette(tex):
+    """Where the palette of a mountain's textures is: inside the block itself, at a place that differs from mountain to mountain. It is the run of 256
+    colours that makes the picture smoothest: neighbouring dots alike, compared with dots far apart. -> offset in 16 bit words"""
+    words = array.array('H', tex)
+    if sys.byteorder == 'big': words.byteswap()
+    lum = [(v & 31) + (v >> 5 & 31) * 2 + (v >> 10 & 31) for v in words]; pick = random.Random(1).sample(range(0, 64 * 2048 - 1), 1500)
+    def score(o, n):
+        t = lum[o:o + 256].__getitem__; near = sum(map(abs, map(operator.sub, map(t, one[:n]), map(t, two[:n]))))
+        return near / (1 + sum(map(abs, map(operator.sub, map(t, one[:n]), map(t, far[:n])))))
+    one = [tex[p] for p in pick]; two = [tex[p + 1] for p in pick]; far = [tex[p] for p in reversed(pick)]
+    some = [o for y in range(192) for o in range(y * 1024, y * 1024 + 769, 16) if len(set(words[o:o + 256])) >= 150]
+    if not some: raise ValueError('no palette found in a block of textures')
+    return min(sorted(some, key=lambda o: score(o, 120))[:40], key=lambda o: score(o, 1500))
+
 def mountains(big):
     for i in records(big, 0, 256, 1024, 192):
-        tex = big[i + 8:i + 8 + 393216]; yield Sheet('tiles', 1024, 192, tex, [colours(tex, 160 * 2048)])
+        tex = big[i + 8:i + 8 + 393216]; yield Sheet('tiles', 1024, 192, tex, [colours(tex, palette(tex) * 2)])
         j = i + 8 + 393216
         if big[j:j + 8] != struct.pack('<4H', 0, 448, 1024, 64): continue
         sky = big[j + 8:j + 8 + 131072]; k = j + 8 + 131072
-        if big[k:k + 8] == struct.pack('<4H', 640, 250, 384, 1): yield Sheet('panorama', 1024, 64, sky, [colours(big, k + 8)])
+        if big[k:k + 8] != struct.pack('<4H', 640, 250, 384, 1): continue
+        yield Sheet('panorama', 1024, 64, sky, [colours(big, k + 8)])
+        h = k + 8 + 768; n = h + 8 + 64000
+        if big[h:h + 8] == struct.pack('<4H', 896, 0, 128, 250) and big[n:n + 8] == struct.pack('<4H', 640, 255, 384, 1):
+            yield Sheet('hud', 128, 250, big[h + 8:n], [], big[n + 8:n + 8 + 768])
 
 def backgrounds(big):
     palettes = list(records(big, 0, 511, 256, 1))
     for i in records(big, 0, 256, 256, 240):
         before = [p for p in palettes if p < i]
         if before: yield Sheet('background', 256, 240, big[i + 8:i + 8 + 122880], [colours(big, before[-1] + 8)])
+
+def interface(big):
+    """the sheet of letters and icons of the front end"""
+    for i in records(big, 256, 256, 753, 257): yield Sheet('ui', 753, 257, big[i + 8:i + 8 + 753 * 257 * 2], [])
 
 def unpack(b):
     if len(b) < 12 or b[8] != 0x78: return None
@@ -90,4 +115,5 @@ def textures(disc):
     m = dat[top[70]:]; big = m[table(m)[7]:]
     yield from riders(dat, top, big)
     yield from backgrounds(big)
+    yield from interface(big)
     yield from mountains(big)
