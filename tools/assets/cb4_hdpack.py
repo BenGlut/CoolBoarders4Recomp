@@ -12,7 +12,7 @@ of the palette."""
 import os, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cb4_rects as r, cb4_textures as t, dualpass as d
-VERSION = 2      # raise it when the pictures change: the launcher then makes the pack again
+VERSION = 3      # raise it when the pictures change: the launcher then makes the pack again
 PIECE = 256      # a large picture is cut into pieces that the AI's pages can hold; each piece sees what lies around it
 
 def piece(full, W, H, pal, x, y, w, h, across):
@@ -33,7 +33,9 @@ def rects(s, sheet, table, block, add, follow):
     for mode, at, x, y, w, h in table:
         per = 4 if mode == 0 else 2
         if x + w > s.words * per or y + h > s.h: continue
-        if min(w, h) < 8: continue          # the clock's digits, 6 x 7 with soft edges: the first pass turns them into lumps, they stay as on the disc
+        # the clock's digits (6 x 7) and the boxes of the top bar (TIME, KPH, RUN #1: 12 high) have soft edges a dot wide: the first pass turns
+        # their letters into lumps, they stay as on the disc
+        if min(w, h) < 8 or (h == 12 and table in (r.HUD, r.HUD_OWN)): continue
         pal = struct.unpack_from('<%dH' % (16 if mode == 0 else 256), block, at * 2)
         if mode == 0: px = bytes(s.data[(y + j) * W + i // 2] >> (i & 1) * 4 & 15 for j in range(h) for i in range(x, x + w))
         else: px = b''.join(s.data[(y + j) * W + x:(y + j) * W + x + w] for j in range(h))
