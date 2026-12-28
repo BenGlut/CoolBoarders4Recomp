@@ -1,9 +1,16 @@
 Cool Boarders 4 Recompiled @VERSION@
 
-1. Open Cool_Boarders_4 (Cool_Boarders_4.exe on Windows).
-2. In the setup window, click "Browse Disc" and choose the .cue file of your own
-   Cool Boarders 4 disc, SCES-02283.
+Two programs in this folder, one for each edition of the disc. You need one disc.
+
+1. Open the program of your disc. On Windows the names end in .exe.
+   European disc, SCES-02283:  Cool_Boarders_4_Europe
+   American disc, SCUS-94559:  Cool_Boarders_4_USA
+2. In the setup window, click "Browse Disc" and choose the .cue file of that
+   disc. Its .bin file must be beside it.
 3. Click "Generate & rebuild" and wait. The game is built on your computer.
+
+The American edition shows more pictures a second than the European one: take
+it if you have both.
 
 No game disc, game code or retail BIOS is included. OpenBIOS is bundled.
 Your memory cards are inside this folder, in saves or in build-release/saves.
