@@ -61,7 +61,7 @@
 | **Events** | Down hill, slope style, half pipe, big air and CBX, each played to its results by script on the European disc; big air on the American one too. The tournament is not tested |
 | **Speed and sound** | 30 minutes of Big Air events from the macOS kit, at the console's speed, without a gap in the sound (European disc, four times the console's resolution) |
 | **Memory card** | Options and records saved, then loaded after a restart, on both discs |
-| **HD textures** | Made on your computer from your own disc: mountains, skies, riders and menus. Off until you switch them on in the launcher's **Mods** page. A few small menu pictures stay as on the disc; thin dark marks can show above two words of the pause menu |
+| **HD textures** | Made on your computer from your own disc: mountains, skies, riders and menus. Off until you switch them on in the launcher's **Mods** page. A few small menu pictures stay as on the disc |
 | **Several players** | The menu offers two and four players when the pads are plugged in; a game with several players is not tested |
 | **BIOS** | None to find: the free OpenBIOS is built in |
 

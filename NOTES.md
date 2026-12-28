@@ -80,8 +80,11 @@ the disc. Read by `tools/assets/cb4_textures.py`.
   member 1, pieces under 8 dots wide or high (the clock's digits, 6 x 7 with soft edges) and the boxes of the top bar (TIME, KPH, RUN, 12 high):
   the first pass turns their letters into lumps. Counts: `docs/hd-coverage.json`.
 
-- Seen on the American disc (0.1.1): in the pause menu, thin dark marks above SOUND and RESTART with HD on (the words are 12 high and stay original;
-  the marks look like the sheet row above bleeding in at 4x). Not fixed.
+- The American sheets of letters and icons are laid out differently from the European ones: each disc has its own tables in `cb4_rects.py`
+  (`tools/run/farm.sh rects`, then `tools/assets/rects_from_capture.py`). Up to 0.1.1 the American disc used the European tables; with its own, the
+  words of its pause menu are in HD.
+- The thin dark marks above SOUND and RESTART (noted in 0.1.1) show in the 1x copy of the video memory, which keeps one dot in sixteen of the picture
+  (`logs/walk`), not in the picture at 4x (`logs/stills`, what the player sees). Judge HD on the second one.
 
 ## Players
 
