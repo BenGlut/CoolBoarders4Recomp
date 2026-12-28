@@ -3,11 +3,12 @@
 # set up from the disc with the two commands the setup window runs, and the kit's own programs are played.
 #   play  both discs: set up, options saved and loaded after a restart, one Big Air to its results
 #   soak  Europe: set up, then 30 minutes of Big Air events (route_soak.py)
+#   sound both discs: set up, one Big Air with the computer's real sound device (volume 0); alone on its machine
 # Each mode has a folder of its own (work/trial-<mode>: the test scripts, the kit, the cards) and a port of its own, so both can run on one computer.
 # Reports and pictures: logs/trial-<mode>/.
 # Run on a Mac mini: shared/pool.py play|soak <project> <job> 'tools/run/kit_trial.sh play|soak' logs
 P="$(cd "$(dirname "$0")/../.." && pwd)"; MODE="${1:-play}"; T="$P/work/trial-$MODE"; OUT="$P/logs/trial-$MODE"
-export CB4_PORT=4589; [ "$MODE" = soak ] && export CB4_PORT=4489    # not 4389: the other jobs of this project use it
+export CB4_PORT=4589; [ "$MODE" = soak ] && export CB4_PORT=4489; [ "$MODE" = sound ] && export CB4_PORT=4689    # not 4389: the other jobs of this project use it
 Z="$(ls -t "$P"/dist/*macos-arm64.zip 2>/dev/null | head -1)"; [ -n "$Z" ] || { echo "no macOS kit in dist/"; exit 1; }
 echo "kit $(basename "$Z") $(shasum -a 256 "$Z" | cut -c1-16)"
 rm -rf "$T" "$OUT"; mkdir -p "$T/tools" "$T/kit" "$OUT"; cp -R "$P/tools/run" "$T/tools/"; ln -s "$P/ISO" "$T/ISO"; unzip -q "$Z" -d "$T/kit" || exit 1
@@ -24,7 +25,13 @@ setup() {   # setup <disc>: generate and rebuild inside the kit folder, as a new
   grep -h -E "will run interpreted|overlay_toolchain" "$OUT/build$1.txt" | head -3
   LC_ALL=C grep -aq 'histories are unavailable in player builds' "$R/build-release/$exe" && echo "disc $1: a player's program" || { echo "disc $1: FAILED, not a player's program"; bad=1; }
 }
-if [ "$MODE" = play ]; then
+if [ "$MODE" = sound ]; then
+  for d in 1 2; do
+    setup $d || exit 1
+    DISC=$d run sound$d env PLAYER_VIDEO=1 SOUND=real "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/route_race.py"
+    grep -E "gap|sound:|VBlanks|FAIL" "$OUT/sound$d.txt" | cut -c1-200 | tail -8
+  done
+elif [ "$MODE" = play ]; then
   for d in 1 2; do
     setup $d || exit 1
     rm -rf "$W/saves-test"      # a card for each disc: with the other edition's save on it, the save screen asks to overwrite it
