@@ -36,10 +36,10 @@ case "$1" in
       echo "== disc $d"; grep -E "sound|VBlanks|unknown|FAIL|screen|reached|pictures" logs/farm-air$d.txt | cut -c1-250 | tail -20
     done ;;
   vram)
-    DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
+    DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh measure || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
     rm -rf logs/ram logs/nopack; mkdir -p logs/nopack/cb4-texture-replacements
     echo "; made by cb4_hdpack.py version=1 passes=2" > logs/nopack/Hashes.ini; python3 -c "import sys; sys.path.insert(0,'tools/assets'); import dualpass as d; d.png('logs/nopack/cb4-texture-replacements/00000000-00000000.png',4,4,bytes(64))"
-    DISC=1 run vram env GAME_HD=logs/nopack tools/run/run.sh build-release tools/run/vram.py; grep -E "uploads|reached|FAIL|unknown|hd|pack" logs/farm-vram.txt logs/game.log | tail -20 ;;
+    DISC=1 run vram env GAME_HD=logs/nopack tools/run/run.sh build-measure tools/run/vram.py; grep -E "uploads|reached|FAIL|unknown|hd|pack" logs/farm-vram.txt logs/game.log | tail -20 ;;
   *) echo "first, look, routes or events"; exit 2 ;;
 esac
 exit $bad
