@@ -43,7 +43,7 @@ elif [ "$MODE" = play ]; then
   ls "$R/build-release/overlay_toolchain/python/bin/python3" >/dev/null 2>&1 && echo "overlay toolchain: there" || { echo "overlay toolchain: MISSING (C67)"; bad=1; }
 else
   setup 1 || exit 1
-  DISC=1 run soak env PLAYER_VIDEO=1 SOAK_MIN="${SOAK_MIN:-30}" "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/route_soak.py"
+  DISC=1 run soak env PLAYER_VIDEO=1 SOUND=real SOAK_MIN="${SOAK_MIN:-30}" "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/route_soak.py"
   grep -E "audio at|events in|SOAK|FAIL|unknown|minute" "$OUT/soak.txt" | cut -c1-200 | tail -40
 fi
 exit $bad

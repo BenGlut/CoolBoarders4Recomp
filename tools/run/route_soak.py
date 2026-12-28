@@ -9,13 +9,15 @@ def host(): a = call('audio_stats'); return a.get('host', {}), a.get('out', {})
 rows = []; events = 0
 print('audio at the start:', {k: v for k, v in call('audio_stats').items() if k != 'taps'})
 def minute():
-    global mark
+    global mark, last
+    g = sound()[0]
+    if g != last: say(f'{stamp()} sound: {g - last} gap(s), {g - gaps0} since the start'); last = g    # the clock time, for stalls.py (C70)
     if time.time() - mark[0] < 60: return
     t, f = time.time(), frame(); pps, _ = pictures_a_second(); h, o = host()
     rows.append(dict(minute=len(rows) + 1, events=events, screen=screen(), pictures=round(pps, 1), vblanks=round((f - mark[1]) / (t - mark[0]), 2),
                      gaps=o.get('underruns', 0) - gaps0, host=h))
     say(rows[-1]); json.dump(rows, open(f'{W}/logs/soak.json', 'w'), indent=1); mark = (time.time(), frame())
-to_main(); gaps0 = sound()[0]; start = time.time(); mark = (start, frame())
+to_main(); gaps0 = last = sound()[0]; start = time.time(); mark = (start, frame())
 reach('name', at('name'), keys='CROSS', patience=120)
 reach('event', at('event'), keys='CROSS', patience=120)
 for _ in range(EVENT): press('DOWN', after=40)
