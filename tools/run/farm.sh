@@ -9,7 +9,7 @@
 #   vram    the video memory and the memory at a few places, for the study of the textures (Europe)
 #   hd      Europe (DISC=2: America): make the HD pack from the disc (with the AI), then the same menus and run without and with it
 #   film    Europe, measure build, HD, 4x: 30 seconds down the mountain for the film (SEEDS, EVERY, EVENT)
-#   rects   Europe, measure build: the rectangles of texture drawn in the menus and a run, for the sheets of letters and icons
+#   rects   both discs (DISCS="1" or "2"), measure build: the rectangles of texture drawn in the menus and a run, for the sheets of letters and icons
 #   look    generate and build, then the Europe menus: options, four pads, into a race; pictures in logs/kept, memory in logs/ram
 cd "$(dirname "$0")/../.." || exit 1; mkdir -p logs
 C=psxrecomp/recompiler/build/CMakeCache.txt; [ ! -f $C ] || grep -q "CMAKE_HOME_DIRECTORY:INTERNAL=$PWD/" $C || rm -rf psxrecomp/recompiler/build    # copied from another computer
@@ -72,8 +72,10 @@ case "$1" in
     rm -rf logs/film
     for s in ${SEEDS:-4}; do run film$s env DISC=1 IR=4x PSX_X_DEBUG_PAUSE=1 GAME_HD=build-hdpack/pack tools/run/run.sh build-measure tools/run/film.py logs/film/s$s $s; grep -E "FILM|FAIL|filmed|unknown" logs/farm-film$s.txt | tail -4; done ;;
   rects)
-    DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh measure || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
-    DISC=1 run rects tools/run/run.sh build-measure tools/run/route_rects.py; grep -E "rectangles|screen|reached|FAIL|unknown|RECTS" logs/farm-rects.txt | cut -c1-200 | tail -20 ;;
+    for d in ${DISCS:-1 2}; do
+      DISC=$d run gen$d tools/run/generate.sh && DISC=$d run build$d tools/run/build.sh measure || { tail -20 logs/farm-gen$d.txt logs/farm-build$d.txt; exit 1; }
+      rm -f logs/ram/rects-$d.json; DISC=$d run rects$d tools/run/run.sh build-measure tools/run/route_rects.py; grep -E "rectangles|screen|reached|FAIL|unknown|RECTS" logs/farm-rects$d.txt | cut -c1-200 | tail -12
+    done ;;
   *) echo "first, look, routes or events"; exit 2 ;;
 esac
 exit $bad
