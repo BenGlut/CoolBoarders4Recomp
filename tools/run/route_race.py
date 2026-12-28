@@ -4,6 +4,7 @@ the line of the event list: 0 down hill, 1 slope style, 2 half pipe, 3 big air (
 jumps now and then: it does not steer. Each sound gap is written with its clock time."""
 from cb4 import *
 EVENT = int(os.environ.get('EVENT', '3'))
+LIMIT = int(os.environ.get('LIMIT', '200'))                                               # seconds in the event before the route gives up
 to_main()
 reach('name', at('name'), keys='CROSS', patience=120)
 reach('event', at('event'), keys='CROSS', patience=120)
@@ -13,7 +14,7 @@ reach('race', racing, keys='CROSS', patience=150, limit=240)
 shot('race-start')
 print('unknown dispatches at the start:', call('dispatch_stats').get('miss_total'))
 gaps0 = sound()[0]; last = gaps0; t0 = time.time(); f0 = frame(); n = 0
-while time.time() - t0 < 200 and screen() == '':
+while time.time() - t0 < LIMIT and screen() == '':
     put(1, 'UP')
     if n == 0: frames(100); say('in the event: %.1f new pictures a second, one every %.2f VBlanks' % pictures_a_second())
     else: frames(220)

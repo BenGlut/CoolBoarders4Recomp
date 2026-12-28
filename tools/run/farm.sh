@@ -4,8 +4,9 @@
 #   first   generate and build, then 4 minutes of START and CROSS from power-on
 #   routes  generate and build Europe, save options, load them after a restart, a whole race (Europe)
 #   events  Big Air on each disc, to its results, with the number of new pictures a second
+#   tour    Europe: the other events (EVENTS="0 1 2 4": down hill, slope style, half pipe, CBX), each up to LIMIT seconds
 #   vram    the video memory and the memory at a few places, for the study of the textures (Europe)
-#   hd      Europe: make the HD pack from the disc (with the AI), then the same menus and run without and with it
+#   hd      Europe (DISC=2: America): make the HD pack from the disc (with the AI), then the same menus and run without and with it
 #   film    Europe, measure build, HD, 4x: 30 seconds down the mountain for the film (SEEDS, EVERY, EVENT)
 #   rects   Europe, measure build: the rectangles of texture drawn in the menus and a run, for the sheets of letters and icons
 #   look    generate and build, then the Europe menus: options, four pads, into a race; pictures in logs/kept, memory in logs/ram
@@ -38,17 +39,24 @@ case "$1" in
       DISC=$d run air$d tools/run/run.sh build-release tools/run/route_race.py
       echo "== disc $d"; grep -E "sound|VBlanks|unknown|FAIL|screen|reached|pictures" logs/farm-air$d.txt | cut -c1-250 | tail -20
     done ;;
+  tour)
+    DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
+    for e in ${EVENTS:-0 1 2 4}; do
+      DISC=1 run event$e env EVENT=$e LIMIT=${LIMIT:-420} tools/run/run.sh build-release tools/run/route_race.py; rm -rf logs/kept/event$e; mv logs/kept/1-route_race logs/kept/event$e
+      echo "== event $e"; grep -E "sound|VBlanks|unknown|interpreter|FAIL|screen|pictures" logs/farm-event$e.txt | cut -c1-250 | tail -20
+    done ;;
   vram)
     DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh measure || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
     rm -rf logs/ram logs/nopack; mkdir -p logs/nopack/cb4-texture-replacements
     echo "; made by cb4_hdpack.py version=1 passes=2" > logs/nopack/Hashes.ini; python3 -c "import sys; sys.path.insert(0,'tools/assets'); import dualpass as d; d.png('logs/nopack/cb4-texture-replacements/00000000-00000000.png',4,4,bytes(64))"
     DISC=1 run vram env GAME_HD=logs/nopack tools/run/run.sh build-measure tools/run/vram.py; grep -E "uploads|reached|FAIL|unknown|hd|pack" logs/farm-vram.txt logs/game.log | tail -20 ;;
   hd)
-    DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
-    s=$(date +%s); run pack python3 tools/assets/cb4_hdpack.py ISO/*.cue --out build-hdpack/pack --ai || exit 1
+    D=${DISC:-1}; I=ISO; [ $D = 2 ] && I=ISO/USA
+    DISC=$D run gen$D tools/run/generate.sh && DISC=$D run build$D tools/run/build.sh || { tail -20 logs/farm-gen$D.txt logs/farm-build$D.txt; exit 1; }
+    s=$(date +%s); run pack python3 tools/assets/cb4_hdpack.py $I/*.cue --out build-hdpack/pack --ai || exit 1
     echo "pack in $(($(date +%s) - s)) s, $(du -sh build-hdpack/pack/cb4-texture-replacements | cut -f1), $(ls build-hdpack/pack/cb4-texture-replacements | wc -l | tr -d ' ') files"; tail -6 logs/farm-pack.txt | cut -c1-200
-    run nohd env DISC=1 IR=4x tools/run/run.sh build-release tools/run/route_hd.py; rm -rf logs/kept/sd; cp -R logs/kept/1-route_hd logs/kept/sd
-    rm -rf logs/stills; run hd env DISC=1 IR=4x GAME_HD=build-hdpack/pack tools/run/run.sh build-release tools/run/route_hd.py; grep -E "textured|replacement_count|FAIL|unknown|HD ROUTE" logs/farm-hd.txt | cut -c1-400 ;;
+    run nohd env DISC=$D IR=4x tools/run/run.sh build-release tools/run/route_hd.py; rm -rf logs/kept/sd; cp -R logs/kept/$D-route_hd logs/kept/sd
+    rm -rf logs/stills; run hd env DISC=$D IR=4x GAME_HD=build-hdpack/pack tools/run/run.sh build-release tools/run/route_hd.py; grep -E "textured|replacement_count|FAIL|unknown|HD ROUTE" logs/farm-hd.txt | cut -c1-400 ;;
   film)   # Europe, HD on, 4x: SEEDS (default 4) runs down the mountain; EVERY=150 for a look at a seed, 1 for the film
     DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh measure || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
     run pack python3 tools/assets/cb4_hdpack.py ISO/*.cue --out build-hdpack/pack --ai || exit 1
