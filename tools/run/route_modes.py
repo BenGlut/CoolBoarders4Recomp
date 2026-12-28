@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""route_modes.py: the game types a single event does not show. MODE=two: two pads, Two Player, one Big Air, both pads play, to its results and back.
+"""route_modes.py: the game types a single event does not show. MODE=two, four: two or four pads, Two or Four Player, the first event offered, every pad plays,
+to its results and back.
 MODE=tourney: One Player, the third game type (Tournament), then every event it gives, until the main menu is back. It does not steer: it holds UP and
 jumps, presses CROSS on each screen between events, and writes each new screen with its picture. LIMIT: seconds for one event (420)."""
 from cb4 import *
-MODE = os.environ.get('MODE', 'tourney'); LIMIT = int(os.environ.get('LIMIT', '420')); PADS = 2 if MODE == 'two' else 1
+MODE = os.environ.get('MODE', 'tourney'); LIMIT = int(os.environ.get('LIMIT', '420')); PADS = dict(two=2, four=4).get(MODE, 1)
 for p in range(1, PADS + 1): put(p)
 to_main()
-if MODE == 'two': press('DOWN', after=60)
+for _ in range(dict(two=1, four=2).get(MODE, 0)): press('DOWN', after=60)
 shot('mode-chosen')
 reach('next', lambda: screen() not in ('main', ''), keys='CROSS', patience=120); say(f'screen "{screen()}"'); shot('next')
 if MODE == 'tourney':
@@ -37,7 +38,7 @@ while steps_left:
     same_screen = same_screen + 1 if s == last else 0; last = s
     if same_screen < 2: say(f'screen "{s}"'); shot(f'e{events}-screen')
     if same_screen > 25: shot('stuck'); fail(f'the screen "{s}" does not go on')
-    press('CROSS', port=2 if PADS == 2 and same_screen % 3 == 2 else 1, after=150)
+    press('CROSS', port=1 + same_screen // 3 % PADS, after=150)
 shot('end'); say(f'{events} event(s), screen "{screen()}"')
 report(); print('sound gaps in all:', sound()[0], 'dropped:', sound()[1])
 if not events or screen() != 'main': fail('the main menu was not reached after the events')
