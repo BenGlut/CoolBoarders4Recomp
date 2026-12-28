@@ -41,11 +41,15 @@ if [ -n "${WIDE:-}" ]; then
   printf '\n[[package]]\nid = "cb4.widescreen"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "cb4.widescreen"\nid = "widescreen"\nenabled = true\n' >> "$MODS/state.toml"
 fi
 G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; free_port; }; restore; hd_off' EXIT
+# Rule C17: nothing is sent to a port before the game started here has said itself that it listens there. A port that answers may be another game's.
 start() {                                   # 0 = the game runs and its debug server listens
   echo "window: $1"
   ( cd "$DIR" && exec ./$EXE --no-launcher "$1" ${RENDERER:+--renderer "$RENDERER"} --game $CFG --disc "$W/$CUE" --memcard-dir "$W/saves-test" --debug-port $CB4_PORT ) > logs/game.log 2>&1 &
   G=$!
-  for _ in $(seq 120); do listening && return 0; kill -0 $G 2>/dev/null || return 1; sleep 0.5; done
+  for _ in $(seq 120); do
+    grep -q "debug server bind($CB4_PORT) FAILED" logs/game.log && { echo "port $CB4_PORT was taken: nothing is sent"; exit 1; }
+    grep -q "debug server LISTENING on 127.0.0.1:$CB4_PORT$" logs/game.log && return 0; kill -0 $G 2>/dev/null || return 1; sleep 0.5
+  done
   return 1
 }
 MODE="${GAME_WINDOW:---hidden-window}"
