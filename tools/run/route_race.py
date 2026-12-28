@@ -3,7 +3,7 @@
 follows. Holds UP (tuck) and jumps now and then: it does not steer, so it is slow and falls. Each sound gap is written with its clock time."""
 from cb4 import *
 to_main()
-reach('type', at('type'), keys='CROSS', patience=120)
+reach('name', at('name'), keys='CROSS', patience=120)
 reach('event', at('event'), keys='CROSS', patience=120)
 reach('race', racing, keys='CROSS', patience=150, limit=240)
 frames(100); shot('race-start')

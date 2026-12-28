@@ -5,8 +5,9 @@ import os
 from steps import *
 DISC = int(os.environ.get('DISC', '1'))
 MENU = {1: 0x800D5D98, 2: 0x800D62B0}[DISC]
-SCREEN = {1: dict(main=0x800D0290, type=0x800D0330, event=0x800D1A10, options=0x800D1B08),
-          2: dict(main=0x800D05C8, type=0x800D08C8, event=0x800D1F28, options=0x800D2020)}[DISC]       # USA: to be confirmed
+# "name" is the name entry that follows "one player". USA: main and options read in memory, the two others found by comparing the two files.
+SCREEN = {1: dict(main=0x800D0290, name=0x800D0330, event=0x800D1A10, options=0x800D1B08),
+          2: dict(main=0x800D05C8, name=0x800D08C8, event=0x800D1F28, options=0x800D2020)}[DISC]
 def screen():
     """The name of the screen shown, its address when it has no name yet, '' outside the front end."""
     p = u32(MENU)
