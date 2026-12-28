@@ -28,8 +28,10 @@ setup() {   # setup <disc>: generate and rebuild inside the kit folder, as a new
 if [ "$MODE" = sound ]; then
   for d in 1 2; do
     setup $d || exit 1
+    ( while sleep 5; do ps -axo rss=,command= | awk '/build-release\/Cool_Boarders_4/ && !/awk/ {print $1}'; done ) > "$OUT/rss$d.txt" & SAMPLER=$!
     DISC=$d run sound$d env PLAYER_VIDEO=1 SOUND=real "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/route_race.py"
     grep -E "host:|gap|sound:|VBlanks|FAIL" "$OUT/sound$d.txt" | cut -c1-200 | tail -8
+    kill $SAMPLER; echo "disc $d: most memory seen, at 4x: $(sort -n "$OUT/rss$d.txt" | tail -1) KB"
   done
 elif [ "$MODE" = play ]; then
   for d in 1 2; do
