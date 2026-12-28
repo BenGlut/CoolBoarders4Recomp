@@ -12,7 +12,7 @@ of the palette."""
 import os, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cb4_rects as r, cb4_textures as t, dualpass as d
-VERSION = 3      # raise it when the pictures change: the launcher then makes the pack again
+VERSION = 4      # raise it when the pictures change: the launcher then makes the pack again
 PIECE = 256      # a large picture is cut into pieces that the AI's pages can hold; each piece sees what lies around it
 
 def piece(full, W, H, pal, x, y, w, h, across):
@@ -36,6 +36,9 @@ def rects(s, sheet, table, block, add, follow):
         # the clock's digits (6 x 7) and the boxes of the top bar (TIME, KPH, RUN #1: 12 high) have soft edges a dot wide: the first pass turns
         # their letters into lumps, they stay as on the disc
         if min(w, h) < 8 or (h == 12 and table in (r.HUD, r.HUD_OWN)): continue
+        # a word that stays as on the disc starts just under this drawing: the game samples the row above the word, and the passes darken the drawing's
+        # edge there (marks above SOUND and RESTART in the pause menu). The drawing gives its last row back to the disc's.
+        if table in (r.HUD, r.HUD_OWN) and any(e[5] == 12 and e[3] == y + h and e[2] < x + w and x < e[2] + e[4] for e in r.HUD + r.HUD_OWN): h -= 1
         pal = struct.unpack_from('<%dH' % (16 if mode == 0 else 256), block, at * 2)
         if mode == 0: px = bytes(s.data[(y + j) * W + i // 2] >> (i & 1) * 4 & 15 for j in range(h) for i in range(x, x + w))
         else: px = b''.join(s.data[(y + j) * W + x:(y + j) * W + x + w] for j in range(h))
