@@ -16,10 +16,10 @@ keep() { cp -R "$W/logs/kept" "$OUT/pictures" 2>/dev/null; cp "$W/logs/soak.json
 R="$(dirname "$(find "$T/kit" -maxdepth 2 -name game.toml | head -1)")"; trap keep EXIT
 bad=0; run() { n=$1; shift; "$@" > "$OUT/$n.txt" 2>&1; rc=$?; echo "$n: exit $rc"; [ $rc = 0 ] || { bad=1; grep -E "FAIL|Traceback|rror" "$OUT/$n.txt" | head -8; tail -5 "$OUT/$n.txt"; }; return $rc; }
 setup() {   # setup <disc>: generate and rebuild inside the kit folder, as a new player
-  local cfg exe cue s=$(date +%s)
-  case $1 in 1) cfg=game.toml; exe=Cool_Boarders_4_Europe; cue="$(ls "$W"/ISO/*.cue | head -1)" ;; 2) cfg=Cool_Boarders_4_USA.game.toml; exe=Cool_Boarders_4_USA; cue="$(ls "$W"/ISO/USA/*.cue | head -1)" ;; esac
+  local cfg exe target cue s=$(date +%s)
+  case $1 in 1) cfg=game.toml; exe=Cool_Boarders_4_Europe; target=psx-runtime; cue="$(ls "$W"/ISO/*.cue | head -1)" ;; 2) cfg=Cool_Boarders_4_USA.game.toml; exe=Cool_Boarders_4_USA; target=psx-runtime-usa; cue="$(ls "$W"/ISO/USA/*.cue | head -1)" ;; esac
   ( cd "$R" && run gen$1 python3 psxrecomp/psxrecomp_cli.py generate --config $cfg --project-root . --disc "$cue" ) || return 1
-  ( cd "$R" && run build$1 python3 psxrecomp/psxrecomp_cli.py rebuild --config $cfg --project-root . --build-dir build-release --exe-basename $exe ) || return 1
+  ( cd "$R" && run build$1 python3 psxrecomp/psxrecomp_cli.py rebuild --config $cfg --target $target --project-root . --build-dir build-release --exe-basename $exe ) || return 1
   echo "disc $1: set up in $(($(date +%s) - s)) s"
   grep -h -E "will run interpreted|overlay_toolchain" "$OUT/build$1.txt" | head -3
   LC_ALL=C grep -aq 'histories are unavailable in player builds' "$R/build-release/$exe" && echo "disc $1: a player's program" || { echo "disc $1: FAILED, not a player's program"; bad=1; }

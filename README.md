@@ -140,7 +140,7 @@ python3 psxrecomp/psxrecomp_cli.py generate --config game.toml --project-root . 
 python3 psxrecomp/psxrecomp_cli.py rebuild --config game.toml --project-root . --build-dir build-release --exe-basename Cool_Boarders_4_Europe
 ```
 
-For the American disc, use `Cool_Boarders_4_USA.game.toml` and `Cool_Boarders_4_USA`.
+For the American disc, use `Cool_Boarders_4_USA.game.toml` and `Cool_Boarders_4_USA`, and add `--target psx-runtime-usa` to the last line.
 
 ## Framework
 
