@@ -25,21 +25,23 @@ setup() {   # setup <disc>: generate and rebuild inside the kit folder, as a new
   grep -h -E "will run interpreted|overlay_toolchain" "$OUT/build$1.txt" | head -3
   LC_ALL=C grep -aq 'histories are unavailable in player builds' "$R/build-release/$exe" && echo "disc $1: a player's program" || { echo "disc $1: FAILED, not a player's program"; bad=1; }
 }
+# heard <name> <disc> [VAR=value]...: one Big Air with the real sound device, and the most memory the game took meanwhile (run.sh starts it as ./<exe>)
+heard() {
+  local n=$1 d=$2; shift 2
+  ( while sleep 5; do ps -axo rss=,command= | awk '$2 ~ /^\.\/Cool_Boarders_4_/ {print $1}'; done ) > "$OUT/rss-$n.txt" & local s=$!
+  DISC=$d run $n env PLAYER_VIDEO=1 SOUND=real "$@" "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/route_race.py"
+  kill $s
+  grep -E "host:|gap|sound:|VBlanks|FAIL" "$OUT/$n.txt" | cut -c1-200 | tail -6
+  echo "$n: most memory seen, at 4x: $(sort -n "$OUT/rss-$n.txt" | tail -1) KB"
+}
 if [ "$MODE" = sound ]; then
-  for d in 1 2; do
-    setup $d || exit 1
-    ( while sleep 5; do ps -axo rss=,command= | awk '/build-release\/Cool_Boarders_4/ && !/awk/ {print $1}'; done ) > "$OUT/rss$d.txt" & SAMPLER=$!
-    DISC=$d run sound$d env PLAYER_VIDEO=1 SOUND=real "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/route_race.py"
-    grep -E "host:|gap|sound:|VBlanks|FAIL" "$OUT/sound$d.txt" | cut -c1-200 | tail -8
-    kill $SAMPLER; echo "disc $d: most memory seen, at 4x: $(sort -n "$OUT/rss$d.txt" | tail -1) KB"
-  # the same run with the HD textures on, European disc: the kit's own tool makes the pack
   setup 1 || exit 1
+  heard sound1 1
+  # the same run with the HD textures on, European disc: the kit's own tool makes the pack
   python3 -I "$R/tools/assets/cb4_hdpack.py" "$T"/ISO/*.cue --out "$T/hdpack" --ai > "$OUT/pack.txt" 2>&1 || { tail -5 "$OUT/pack.txt"; exit 1; }
-  ( while sleep 5; do ps -axo rss=,command= | awk '/build-release\/Cool_Boarders_4/ && !/awk/ {print $1}'; done ) > "$OUT/rsshd.txt" & SAMPLER=$!
-  DISC=1 run soundhd env PLAYER_VIDEO=1 SOUND=real GAME_HD="$T/hdpack" "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/route_race.py"
-  grep -E "host:|gap|VBlanks|FAIL" "$OUT/soundhd.txt" | cut -c1-200 | tail -5
-  kill $SAMPLER; echo "disc 1 with HD: most memory seen, at 4x: $(sort -n "$OUT/rsshd.txt" | tail -1) KB"
-  done
+  heard soundhd 1 GAME_HD="$T/hdpack"
+  setup 2 || exit 1
+  heard sound2 2
 elif [ "$MODE" = play ]; then
   for d in 1 2; do
     setup $d || exit 1
