@@ -7,7 +7,8 @@ Everything sits in CD.DAT: a table of u32 offsets (71 members), then the members
                 8 bits, 2048 x 64 dots) and the panorama's palette (640, 250, 384 x 1). The front end has its backgrounds (0, 256, 256 x 240; 8 bits,
                 512 x 240 dots), each after its palette (0, 511, 256 x 1).
   members 1-69  some are packed (u32 size packed, u32 size unpacked, zlib without its check). Those with two entries whose first is (0, 0, 64, 250)
-                are riders: a picture of 128 x 250 dots, then rows of 384 colours, the first 256 of each being a palette for it."""
+                are riders: a picture of 128 x 250 dots, then rows of 384 colours, the first 256 of each being a palette for it. The long file of the
+                mountains holds riders too, unpacked: the ones each mountain brings."""
 import collections, os, re, struct, zlib
 u16 = lambda b, o: struct.unpack_from('<H', b, o)[0]
 u32 = lambda b, o: struct.unpack_from('<I', b, o)[0]
@@ -63,20 +64,30 @@ def unpack(b):
     except zlib.error: return None
     return r if len(r) == u32(b, 4) else None
 
-def riders(dat, top):
+def rider(r, o):
+    """the rider whose record starts at o: u32 2, the offsets of its picture and of its palettes, from o"""
+    if len(r) < o + 32028 or u32(r, o) != 2: return None
+    p, q = o + u32(r, o + 4), o + u32(r, o + 8)
+    if r[p:p + 8] != struct.pack('<4H', 0, 0, 64, 250) or q + 8 > len(r) or u16(r, q + 4) != 384: return None
+    n = u16(r, q + 6)
+    if q + 8 + 768 * n <= len(r): return Sheet('rider', 64, 250, r[p + 8:p + 8 + 32000], [colours(r, q + 8 + 768 * i) for i in range(n)])
+
+def riders(dat, top, big):
+    """the riders of the front end, packed one a member, and those that each mountain carries unpacked"""
     for a, e in zip(top[1:70], top[2:71]):
-        r = unpack(dat[a:e])
-        if r is None or len(r) < 32028 or u32(r, 0) != 2: continue
-        o0, o1 = u32(r, 4), u32(r, 8)
-        if r[o0:o0 + 8] != struct.pack('<4H', 0, 0, 64, 250) or o1 + 8 > len(r) or u16(r, o1 + 4) != 384: continue
-        n = u16(r, o1 + 6)
-        if o1 + 8 + 768 * n <= len(r): yield Sheet('rider', 64, 250, r[o0 + 8:o0 + 8 + 32000], [colours(r, o1 + 8 + 768 * i) for i in range(n)])
+        r = unpack(dat[a:e]); s = r and rider(r, 0)
+        if s: yield s
+    head = struct.pack('<4H', 0, 0, 64, 250); i = big.find(head)
+    while i >= 0:
+        s = i >= 12 and rider(big, i - 12)
+        if s: yield s
+        i = big.find(head, i + 1)
 
 def textures(disc):
     if 'CD.DAT' not in disc.files: raise ValueError('no CD.DAT on this disc: is this Cool Boarders 4?')
     dat = disc.read(*disc.files['CD.DAT']); top = table(dat)
     if len(top) != 71: raise ValueError('CD.DAT is not the one of Cool Boarders 4 (%d members)' % len(top))
     m = dat[top[70]:]; big = m[table(m)[7]:]
-    yield from riders(dat, top)
+    yield from riders(dat, top, big)
     yield from backgrounds(big)
     yield from mountains(big)

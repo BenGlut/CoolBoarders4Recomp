@@ -6,6 +6,7 @@
 #   events  Big Air on each disc, to its results, with the number of new pictures a second
 #   vram    the video memory and the memory at a few places, for the study of the textures (Europe)
 #   hd      Europe: make the HD pack from the disc (with the AI), then the same menus and run without and with it
+#   rects   Europe, measure build: the rectangles of texture drawn in the menus and a run, for the sheets of letters and icons
 #   look    generate and build, then the Europe menus: options, four pads, into a race; pictures in logs/kept, memory in logs/ram
 cd "$(dirname "$0")/../.." || exit 1; mkdir -p logs
 C=psxrecomp/recompiler/build/CMakeCache.txt; [ ! -f $C ] || grep -q "CMAKE_HOME_DIRECTORY:INTERNAL=$PWD/" $C || rm -rf psxrecomp/recompiler/build    # copied from another computer
@@ -45,8 +46,11 @@ case "$1" in
     DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
     s=$(date +%s); run pack python3 tools/assets/cb4_hdpack.py ISO/*.cue --out build-hdpack/pack --ai || exit 1
     echo "pack in $(($(date +%s) - s)) s, $(du -sh build-hdpack/pack/cb4-texture-replacements | cut -f1), $(ls build-hdpack/pack/cb4-texture-replacements | wc -l | tr -d ' ') files"; tail -6 logs/farm-pack.txt | cut -c1-200
-    run nohd env DISC=1 tools/run/run.sh build-release tools/run/route_hd.py
+    run nohd env DISC=1 tools/run/run.sh build-release tools/run/route_hd.py; rm -rf logs/kept/sd; cp -R logs/kept/1-route_hd logs/kept/sd
     run hd env DISC=1 GAME_HD=build-hdpack/pack tools/run/run.sh build-release tools/run/route_hd.py; grep -E "textured|replacement_count|FAIL|unknown|HD ROUTE" logs/farm-hd.txt | cut -c1-400 ;;
+  rects)
+    DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh measure || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
+    DISC=1 run rects tools/run/run.sh build-measure tools/run/route_rects.py; grep -E "rectangles|screen|reached|FAIL|unknown|RECTS" logs/farm-rects.txt | cut -c1-200 | tail -20 ;;
   *) echo "first, look, routes or events"; exit 2 ;;
 esac
 exit $bad
