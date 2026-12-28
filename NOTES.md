@@ -45,10 +45,15 @@
 - Big Air, both discs: the jump, the finish gate, the replay screen (CROSS replays, TRIANGLE goes on). The OpenGL and software renderers draw the same
   pictures there. No sound gap with OpenGL.
 - Down hill, Europe, 7 minutes without steering: no unknown code, no sound gap; the rider ends up stuck in a gully and never reaches the finish.
+- New pictures a second in an event (Big Air): 24.7 in Europe (one every 2.01 VBlanks), 29.9 in the USA (2.00). The time limit of a Big Air run
+  reads 36 s in Europe and 30 s in the USA, both 900 pictures: it looks as if Europe plays the same steps at 25 a second, so 17 % slower. Not timed
+  against a clock yet. The American disc is the better choice for a player.
+- A whole event, both discs: three Big Air runs, "Big Air results", then "Save records&options file?" (Europe: "Saved successfully").
 - Screen shown by the front end: a pointer at 0x800D5D98 (Europe) and 0x800D62B0 (USA), see `tools/run/cb4.py`.
 
 To check:
 - The first race walk had 4 sound underruns in the race; none in the 7-minute run or in Big Air since (`tools/run/route_race.py` writes the time of each).
+- Big Air, Europe, build8: 3 sound gaps in 107 s (USA: 0). The routes use the stand-in sound device, to be measured again with a `measure` job.
 - In two pictures of that walk, at 0:26 and 0:27 of the race, a tree close to the camera and the left edge are drawn as large blocks. Not yet
   compared with the software renderer.
 
@@ -59,11 +64,10 @@ turns of players 3 and 4 not yet). The kit declares 2 players.
 
 ## Plan to 0.1.0
 
-1. A whole event to its results on both discs (a down hill needs a route that steers).
-2. Pictures a second in a race on both discs; that decides which disc the texts recommend (expected: the American one, 30 against 25).
-3. The two points above (sound, blocks), then 30 minutes of play (FARM.md 4c).
-4. DualPass HD textures made from the player's own disc (C29, C42): find the pictures in CD.DAT.
-5. Kits for macOS, Windows and Linux, proofs and texts.
+1. A down hill to its finish (the route must steer), and the pace of both editions against a clock.
+2. The two points above (sound, blocks), then 30 minutes of play (FARM.md 4c).
+3. DualPass HD textures made from the player's own disc (C29, C42): find the pictures in CD.DAT.
+4. Kits for macOS, Windows and Linux, proofs and texts.
 
 ## Commands
 
