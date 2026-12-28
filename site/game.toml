@@ -61,6 +61,42 @@ text = "HD textures 4 times larger, made on your computer from your own disc (of
 id = "editions"
 text = "The European disc and the American one, a program for each"
 
+[[controls]]
+pad = "D-pad"
+action = "Steer; down: speed crouch"
+
+[[controls]]
+pad = "Cross"
+action = "Powerup and jump on the ground, board grabs in the air; confirm in the menus"
+
+[[controls]]
+pad = "Square"
+action = "Hard carve on the ground, tweak grabs in the air"
+
+[[controls]]
+pad = "Circle"
+action = "Flips, in the air"
+
+[[controls]]
+pad = "Triangle"
+action = "Railslide and handplant; back in the menus"
+
+[[controls]]
+pad = "L2"
+action = "Slow down on the ground, spin left in the air"
+
+[[controls]]
+pad = "R2"
+action = "Fakie switch on the ground, spin right in the air"
+
+[[controls]]
+pad = "L1 / R1"
+action = "Punch left, punch right"
+
+[[controls]]
+pad = "Start"
+action = "Pause"
+
 [[status]]
 area = "Menus and the five events to their results"
 state = "Played by a script on macOS, not by a person: all five events with the European disc, big air with the American one"
@@ -75,7 +111,7 @@ state = "Every textured shape of the run down the mountain uses a new texture, 8
 
 [[status]]
 area = "Speed and sound"
-state = "30 minutes of events by script at the console's speed (49.74 steps a second of 50) without a gap in the sound, on a Mac mini (M6), European disc"
+state = "30 minutes of events by script at the console's speed (49.74 steps a second of 50) without a gap in the sound, on a Mac mini (M4), European disc"
 
 [[status]]
 area = "Films"

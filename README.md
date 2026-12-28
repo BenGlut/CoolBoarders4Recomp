@@ -134,14 +134,19 @@ settings in the setup window. Keep a copy of them before you change version.
 
 ## Controls
 
-The buttons of the original pad, on the keyboard:
+The buttons of the original pad, on the keyboard. What they do is what the game's own screen **Options → Controller 1** shows:
 
-| Pad | Key |
-|:---:|:---:|
-| D-pad | Arrow keys |
-| Cross / Circle / Square / Triangle | `X` / `S` / `Z` / `A` |
-| L1 / R1 / L2 / R2 | `Q` / `W` / `E` / `R` |
-| Select / Start | Right `Shift` / `Enter` |
+| Pad | Key | On the ground | In the air |
+|:---:|:---:|---|---|
+| D-pad | Arrow keys | Steer; down: speed crouch | |
+| Cross | `X` | Powerup, jump | Board grabs |
+| Square | `Z` | Hard carve | Tweak grabs |
+| Circle | `S` | | Flips |
+| Triangle | `A` | Railslide, handplant | Railslide, handplant |
+| L2 | `E` | Slow down | Spin left |
+| R2 | `R` | Fakie switch | Spin right |
+| L1 / R1 | `Q` / `W` | Punch left / right | Punch left / right |
+| Select / Start | Right `Shift` / `Enter` | Start: pause | |
 
 Every key can be changed in the launcher's **Controller** page.
 
