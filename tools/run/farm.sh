@@ -53,6 +53,7 @@ case "$1" in
   hd)
     D=${DISC:-1}; I=ISO; [ $D = 2 ] && I=ISO/USA
     DISC=$D run gen$D tools/run/generate.sh && DISC=$D run build$D tools/run/build.sh || { tail -20 logs/farm-gen$D.txt logs/farm-build$D.txt; exit 1; }
+    rm -rf build-hdpack/pack    # never the pack of the other disc
     s=$(date +%s); run pack python3 tools/assets/cb4_hdpack.py $I/*.cue --out build-hdpack/pack --ai || exit 1
     echo "pack in $(($(date +%s) - s)) s, $(du -sh build-hdpack/pack/cb4-texture-replacements | cut -f1), $(ls build-hdpack/pack/cb4-texture-replacements | wc -l | tr -d ' ') files"; tail -6 logs/farm-pack.txt | cut -c1-200
     run nohd env DISC=$D IR=4x tools/run/run.sh build-release tools/run/route_hd.py; rm -rf logs/kept/sd; cp -R logs/kept/$D-route_hd logs/kept/sd
