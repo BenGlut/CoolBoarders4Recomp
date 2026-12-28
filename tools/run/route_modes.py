@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""route_modes.py: the game types a single event does not show. MODE=two, four: two or four pads, Two or Four Player, the first event offered, every pad plays,
+"""route_modes.py: the game types a single event does not show. CB4_MODE=two, four: two or four pads, Two or Four Player, the first event offered, every pad plays,
 to its results and back.
-MODE=tourney: One Player, the third game type (Tournament), then every event it gives, until the main menu is back. It does not steer: it holds UP and
+CB4_MODE=tourney: One Player, the third game type (Tournament), then every event it gives, until the main menu is back. It does not steer: it holds UP and
 jumps, presses CROSS on each screen between events, and writes each new screen with its picture. LIMIT: seconds for one event (420)."""
 from cb4 import *
-MODE = os.environ.get('MODE', 'tourney'); LIMIT = int(os.environ.get('LIMIT', '420')); PADS = dict(two=2, four=4).get(MODE, 1)
+MODE = os.environ.get('CB4_MODE', 'tourney')       # not MODE: run.sh has a MODE of its own, the window; LIMIT = int(os.environ.get('LIMIT', '420')); PADS = dict(two=2, four=4).get(MODE, 1)
 for p in range(1, PADS + 1): put(p)
 to_main()
 for _ in range(dict(two=1, four=2).get(MODE, 0)): press('DOWN', after=60)

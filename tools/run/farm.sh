@@ -53,7 +53,7 @@ case "$1" in
     DISC=1 run vram env GAME_HD=logs/nopack tools/run/run.sh build-measure tools/run/vram.py; grep -E "uploads|reached|FAIL|unknown|hd|pack" logs/farm-vram.txt logs/game.log | tail -20 ;;
   modes)
     run gen1 tools/run/generate.sh && run build1 tools/run/build.sh || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
-    for m in ${MODES:-two tourney}; do MODE=$m run $m tools/run/run.sh build-release tools/run/route_modes.py; rm -rf logs/kept/$m; cp -R logs/kept/1-route_modes logs/kept/$m
+    for m in ${MODES:-two tourney}; do CB4_MODE=$m run $m tools/run/run.sh build-release tools/run/route_modes.py; rm -rf logs/kept/$m; cp -R logs/kept/1-route_modes logs/kept/$m
       grep -E 'screen|event|MODE|unknown|gaps' logs/farm-$m.txt | cut -c1-200; done ;;
   pads)
     run gen1 tools/run/generate.sh && run build1 tools/run/build.sh || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
