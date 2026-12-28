@@ -12,7 +12,7 @@ shot('mode-chosen')
 reach('next', lambda: screen() not in ('main', ''), keys='CROSS', patience=120); say(f'screen "{screen()}"'); shot('next')
 if MODE == 'tourney':
     reach('type', lambda: screen() not in ('main', 'name', ''), keys='CROSS', patience=120); shot('game-type')
-    press('DOWN', after=40); press('DOWN', after=60); shot('tournament-chosen'); press('CROSS', after=200)
+    frames(200); press('DOWN', after=60); press('DOWN', after=60); shot('tournament-chosen'); press('CROSS', after=200)
 def play(n):
     gaps0 = sound()[0]; t0 = time.time(); f0 = frame(); k = 0; print('unknown dispatches:', call('dispatch_stats').get('miss_total'))
     while screen() == '':

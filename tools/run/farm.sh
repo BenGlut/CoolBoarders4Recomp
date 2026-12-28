@@ -55,6 +55,9 @@ case "$1" in
     run gen1 tools/run/generate.sh && run build1 tools/run/build.sh || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
     for m in ${MODES:-two tourney}; do MODE=$m run $m tools/run/run.sh build-release tools/run/route_modes.py; rm -rf logs/kept/$m; cp -R logs/kept/1-route_modes logs/kept/$m
       grep -E 'screen|event|MODE|unknown|gaps' logs/farm-$m.txt | cut -c1-200; done ;;
+  pads)
+    run gen1 tools/run/generate.sh && run build1 tools/run/build.sh || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
+    run pads tools/run/run.sh build-release tools/run/route_pads.py; grep -v '^window' logs/farm-pads.txt | tail -20 | cut -c1-600 ;;
   hd)
     D=${DISC:-1}; I=ISO; [ $D = 2 ] && I=ISO/USA
     DISC=$D run gen$D tools/run/generate.sh && DISC=$D run build$D tools/run/build.sh || { tail -20 logs/farm-gen$D.txt logs/farm-build$D.txt; exit 1; }
