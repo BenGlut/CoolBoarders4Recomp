@@ -74,7 +74,7 @@ case "$1" in
   rects)
     for d in ${DISCS:-1 2}; do
       DISC=$d run gen$d tools/run/generate.sh && DISC=$d run build$d tools/run/build.sh measure || { tail -20 logs/farm-gen$d.txt logs/farm-build$d.txt; exit 1; }
-      rm -f logs/ram/rects-$d.json; DISC=$d run rects$d tools/run/run.sh build-measure tools/run/route_rects.py; grep -E "rectangles|screen|reached|FAIL|unknown|RECTS" logs/farm-rects$d.txt | cut -c1-200 | tail -12
+      rm -f logs/ram/rects-$d.json; CB4_PORT=4889 DISC=$d run rects$d tools/run/run.sh build-measure tools/run/route_rects.py; grep -E "rectangles|screen|reached|FAIL|unknown|RECTS" logs/farm-rects$d.txt | cut -c1-200 | tail -12
     done ;;
   *) echo "first, look, routes or events"; exit 2 ;;
 esac
