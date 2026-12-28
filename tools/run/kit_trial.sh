@@ -51,11 +51,11 @@ elif [ "$MODE" = update ]; then
   mkdir -p "$R/saves"; cp -R "$W/saves-test/." "$R/saves/"
   ( cd "$R" && find saves -type f -exec shasum {} + | sort -k2 ) > "$OUT/saves-before.txt"; cat "$OUT/saves-before.txt"
   echo "version built: $(cat "$R/build-release/psx_game_version.txt")"
-  unzip -oq "$NEW" -d "$(dirname "$(find "$T/kit" -maxdepth 2 -name game.toml | head -1)")" || exit 1
+  unzip -oq "$NEW" -d "$R" || exit 1       # $R, not a new search: after a build there is a game.toml in build-release too
   ( cd "$R" && exec ./Cool_Boarders_4_Europe ) > "$OUT/root.txt" 2>&1 & G=$!; sleep 15; kill $G 2>/dev/null; wait $G 2>/dev/null
   grep "codegen_setup:" "$OUT/root.txt" || { echo "the root program did not ask for the update"; bad=1; }
   setup 1 || exit 1
-  echo "version built: $(cat "$R/build-release/psx_game_version.txt")"
+  v=$(cat "$R/build-release/psx_game_version.txt"); echo "version built: $v"; [ "$v" = "$(unzip -p "$NEW" VERSION | tr -d '[:space:]')" ] || { echo "FAILED: not the new version"; bad=1; }
   ( cd "$R" && find saves -type f -exec shasum {} + | sort -k2 ) | diff - "$OUT/saves-before.txt" && echo "saves: unchanged" || bad=1
   go load "$W/tools/run/route_load.py"; go stateload "$W/tools/run/route_state.py" load; grep -h -E "load:|after the load|STATE" "$OUT/stateload.txt" | head -4
   ls "$R/saves" | head
