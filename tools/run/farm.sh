@@ -4,6 +4,7 @@
 #   first   generate and build, then 4 minutes of START and CROSS from power-on
 #   routes  generate and build Europe, save options, load them after a restart, a whole race (Europe)
 #   events  Big Air on each disc, to its results, with the number of new pictures a second
+#   vram    the video memory and the memory at a few places, for the study of the textures (Europe)
 #   look    generate and build, then the Europe menus: options, four pads, into a race; pictures in logs/kept, memory in logs/ram
 cd "$(dirname "$0")/../.." || exit 1; mkdir -p logs
 C=psxrecomp/recompiler/build/CMakeCache.txt; [ ! -f $C ] || grep -q "CMAKE_HOME_DIRECTORY:INTERNAL=$PWD/" $C || rm -rf psxrecomp/recompiler/build    # copied from another computer
@@ -34,6 +35,9 @@ case "$1" in
       DISC=$d run air$d tools/run/run.sh build-release tools/run/route_race.py
       echo "== disc $d"; grep -E "sound|VBlanks|unknown|FAIL|screen|reached|pictures" logs/farm-air$d.txt | cut -c1-250 | tail -20
     done ;;
+  vram)
+    DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
+    rm -rf logs/ram; DISC=1 run vram tools/run/run.sh build-release tools/run/vram.py; grep -E "video|reached|FAIL|unknown" logs/farm-vram.txt | tail -16 ;;
   *) echo "first, look, routes or events"; exit 2 ;;
 esac
 exit $bad
