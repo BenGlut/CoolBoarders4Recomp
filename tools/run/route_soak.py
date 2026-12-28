@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""route_soak.py: 30 minutes without a stop (SOAK_MIN), Big Air after Big Air from the main menu to the results and back. Every minute: the new
+"""route_soak.py: 30 minutes without a stop (SOAK_MIN), Big Air after Big Air: results, rider, next event. Every minute: the new
 pictures a second, the VBlanks a second, the sound gaps since the start and what the sound device took (audio_stats host) -> logs/soak.json.
 Fails on a gap, on a minute below 48 VBlanks a second (58 on the American disc), or on code that nobody translated."""
 import json
@@ -15,19 +15,16 @@ def minute():
                      gaps=o.get('underruns', 0) - gaps0, host=h))
     say(rows[-1]); json.dump(rows, open(f'{W}/logs/soak.json', 'w'), indent=1); mark = (time.time(), frame())
 to_main(); gaps0 = sound()[0]; start = time.time(); mark = (start, frame())
+reach('name', at('name'), keys='CROSS', patience=120)
+reach('event', at('event'), keys='CROSS', patience=120)
+for _ in range(EVENT): press('DOWN', after=40)
 while time.time() - start < MINUTES * 60:
-    if screen() != 'main': to_main()
-    reach('name', at('name'), keys='CROSS', patience=120)
-    reach('event', at('event'), keys='CROSS', patience=120)
-    for _ in range(EVENT): press('DOWN', after=40)
+    # after its results the game goes back to the choice of the rider, not to the main menu: CROSS leads into the next event, as for a player
     reach('race', racing, keys='CROSS', patience=150, limit=240); t0 = time.time()
     while time.time() - t0 < 200 and screen() == '':
         put(1, 'UP'); frames(220); put(1, 'UP+CROSS'); frames(30); put(1); press('TRIANGLE', after=60); minute()
-    events += 1; shot(f'event-{events:02d}-end')
-    for k in range(10):
-        press('CROSS', after=200); minute()
-        if screen() == 'main': break
-    say(f'event {events} left, screen "{screen()}"')
+    if screen() != '': events += 1; shot(f'event-{events:02d}-end'); say(f'event {events} left, screen "{screen()}"')
+    minute()
 report()
 bad = [r for r in rows if r['gaps'] or r['vblanks'] < (58 if DISC == 2 else 48)]
 print(f'{events} events in {MINUTES} minutes; minutes with a gap or below speed: {len(bad)}', bad[:3])
