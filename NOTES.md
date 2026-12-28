@@ -64,13 +64,20 @@ the disc. Read by `tools/assets/cb4_textures.py`.
 
 - Pictures are stored as the video memory takes them: x, y, width in 16 bit words, height (4 x u16), then the words.
 - Member 70 of CD.DAT holds a table; its 8th part is one long file with the mountains one after the other. Per mountain: textures (0,256,1024x192,
-  8 bits, palette in row 160 of the block; 32 x 32 tiles on the left half of rows 0-159, signs and people on the right), panorama (0,448,1024x64)
+  8 bits; 32 x 32 tiles on the left half of rows 0-159, signs and people on the right), panorama (0,448,1024x64)
   and its palette (640,250,384x1), then a sheet with its own small palettes (896,0,128x250).
+- The textures' 256-colour palette sits at a place of its own in each mountain's block (rows 0 to 160, at x a multiple of 16): the tool takes
+  the window that gives the smoothest picture. Checked on the 33 mountains of the European disc; a fixed row 160 gave wrong colours on some.
 - Front end: backgrounds (0,256,256x240 words = 512x240 dots), each after its palette (0,511,256x1); one sheet of 753x257 words at (256,256) that
   holds letters, icons and their palettes.
 - Riders: members 1-69 that are packed (u32 size, u32 unpacked, zlib without its check) and start with a (0,0,64x250) picture; their second part
   is 384 colours a row, the first 256 a palette. The game sends the top 64 rows a second time, so the pack holds that piece too.
-- Not in the pack yet: the letters and icons (the 753x257 sheet and the (896,0) sheet need the palette of each rectangle) and member 1.
+- Letters, icons and the race's counters: each rectangle has its own palette. `tools/assets/cb4_rects.py` lists the rectangles the game drew
+  (coordinates only, made by `tools/run/route_rects.py` and `vram.py`). Where the palette cannot be told from the disc, the pack holds an index
+  picture that follows any palette.
+- HD pack on the European disc (2026-12-28): in the race, every textured draw takes an HD picture (68,000 to 116,000 a view); menus 87 to 100 %.
+  What stays original: the small previews of an event's sign and board (91 x 158, 100 x 100, 126 x 89, not stored as one piece on the disc),
+  member 1, and pieces under 8 dots wide or high (the clock's digits, 6 x 7 with soft edges, turned into lumps by the first pass).
 
 ## Players
 
@@ -81,7 +88,8 @@ turns of players 3 and 4 not yet). The kit declares 2 players.
 
 1. A down hill to its finish (the route must steer), and the pace of both editions against a clock.
 2. The two points above (sound, blocks), then 30 minutes of play (FARM.md 4c).
-3. DualPass HD textures made from the player's own disc (C29, C42): tool written, to be checked in the game (job `tools/run/farm.sh hd`).
+3. DualPass HD textures from the player's own disc (C29, C42): done on the European disc (job `tools/run/farm.sh hd`); the American one is read the
+   same way, not yet checked in the game.
 4. Kits for macOS, Windows and Linux, proofs and texts.
 
 ## Commands
