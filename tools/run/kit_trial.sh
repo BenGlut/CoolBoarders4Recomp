@@ -9,7 +9,7 @@ MODE="${1:-play}"; Z="$(ls -t dist/*macos-arm64.zip 2>/dev/null | head -1)"; [ -
 echo "kit $(basename "$Z") $(shasum -a 256 "$Z" | cut -c1-16)"
 K="$W/work/kit-trial"; rm -rf "$K"; mkdir -p "$K"; unzip -q "$Z" -d "$K" || exit 1
 R="$(dirname "$(find "$K" -maxdepth 2 -name game.toml | head -1)")"; echo "kit folder: ${R#"$W/"}"
-bad=0; run() { n=$1; shift; "$@" > logs/kit-$n.txt 2>&1; rc=$?; echo "$n: exit $rc"; [ $rc = 0 ] || { bad=1; grep -E 'FAIL|Traceback|rror' logs/kit-$n.txt | head -8; tail -5 logs/kit-$n.txt; }; return $rc; }
+mkdir -p "$W/logs"; bad=0; run() { n=$1; shift; "$@" > "$W/logs/kit-$n.txt" 2>&1; rc=$?; echo "$n: exit $rc"; [ $rc = 0 ] || { bad=1; grep -E "FAIL|Traceback|rror" "$W/logs/kit-$n.txt" | head -8; tail -5 "$W/logs/kit-$n.txt"; }; return $rc; }
 setup() {   # setup <disc>: generate and rebuild inside the kit folder, as a new player
   local cfg exe cue s=$(date +%s)
   case $1 in 1) cfg=game.toml; exe=Cool_Boarders_4_Europe; cue="$(ls "$W"/ISO/*.cue | head -1)" ;; 2) cfg=Cool_Boarders_4_USA.game.toml; exe=Cool_Boarders_4_USA; cue="$(ls "$W"/ISO/USA/*.cue | head -1)" ;; esac
