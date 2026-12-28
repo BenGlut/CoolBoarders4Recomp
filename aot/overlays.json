@@ -20,5 +20,6 @@
    ]
   }
  ],
- "static_output": "generated/overlays_static.c"
+ "static_output": "generated/overlays_static.c",
+ "expected_records": 2
 }
