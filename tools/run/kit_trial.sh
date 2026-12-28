@@ -8,9 +8,10 @@
 # Reports and pictures: logs/trial-<mode>/.
 # Run on a Mac mini: shared/pool.py play|soak <project> <job> 'tools/run/kit_trial.sh play|soak' logs
 P="$(cd "$(dirname "$0")/../.." && pwd)"; MODE="${1:-play}"; T="$P/work/trial-$MODE"; OUT="$P/logs/trial-$MODE"
-export CB4_PORT=4589; [ "$MODE" = soak ] && export CB4_PORT=4489; [ "$MODE" = sound ] && export CB4_PORT=4689    # not 4389: the other jobs of this project use it
+export CB4_PORT=4589; [ "$MODE" = soak ] && export CB4_PORT=4489; [ "$MODE" = sound ] && export CB4_PORT=4689; [ "$MODE" = update ] && export CB4_PORT=4789    # not 4389: the other jobs of this project use it
 Z="$(ls -t "$P"/dist/*macos-arm64.zip 2>/dev/null | head -1)"; [ -n "$Z" ] || { echo "no macOS kit in dist/"; exit 1; }
 echo "kit $(basename "$Z") $(shasum -a 256 "$Z" | cut -c1-16)"
+NEW="$Z"; if [ "$MODE" = update ]; then Z="$(ls "$P"/dist/previous/*macos-arm64.zip | head -1)"; [ -n "$Z" ] || { echo "no previous kit in dist/previous/"; exit 1; }; echo "over $(shasum -a 256 "$Z" | cut -c1-16)"; fi
 rm -rf "$T" "$OUT"; mkdir -p "$T/tools" "$T/kit" "$OUT"; cp -R "$P/tools/run" "$T/tools/"; ln -s "$P/ISO" "$T/ISO"; unzip -q "$Z" -d "$T/kit" || exit 1
 . "$T/tools/run/env.sh"                       # W is now the trial's folder
 keep() { cp -R "$W/logs/kept" "$OUT/pictures" 2>/dev/null; cp "$W/logs/soak.json" "$W/logs/game.log" "$OUT/" 2>/dev/null; rm -rf "$R/build-recompiler" "$R/psxrecomp/recompiler/build"; }
@@ -42,6 +43,22 @@ if [ "$MODE" = sound ]; then
   heard soundhd 1 GAME_HD="$T/hdpack"
   setup 2 || exit 1
   heard sound2 2
+elif [ "$MODE" = update ]; then
+  # the previous kit set up and played, then the new one unzipped over it, as a player does (rule C83)
+  setup 1 || exit 1
+  go() { n=$1; shift; DISC=1 run $n env PLAYER_VIDEO=1 SOUND=real "$W/tools/run/run.sh" "$R/build-release" "$@"; }
+  go save "$W/tools/run/route_save.py"; go state "$W/tools/run/route_state.py" save
+  mkdir -p "$R/saves"; cp -R "$W/saves-test/." "$R/saves/"
+  ( cd "$R" && find saves -type f -exec shasum {} + | sort -k2 ) > "$OUT/saves-before.txt"; cat "$OUT/saves-before.txt"
+  echo "version built: $(cat "$R/build-release/psx_game_version.txt")"
+  unzip -oq "$NEW" -d "$(dirname "$(find "$T/kit" -maxdepth 2 -name game.toml | head -1)")" || exit 1
+  ( cd "$R" && exec ./Cool_Boarders_4_Europe ) > "$OUT/root.txt" 2>&1 & G=$!; sleep 15; kill $G 2>/dev/null; wait $G 2>/dev/null
+  grep "codegen_setup:" "$OUT/root.txt" || { echo "the root program did not ask for the update"; bad=1; }
+  setup 1 || exit 1
+  echo "version built: $(cat "$R/build-release/psx_game_version.txt")"
+  ( cd "$R" && find saves -type f -exec shasum {} + | sort -k2 ) | diff - "$OUT/saves-before.txt" && echo "saves: unchanged" || bad=1
+  go load "$W/tools/run/route_load.py"; go stateload "$W/tools/run/route_state.py" load; grep -h -E "load:|after the load|STATE" "$OUT/stateload.txt" | head -4
+  ls "$R/saves" | head
 elif [ "$MODE" = play ]; then
   for d in 1 2; do
     setup $d || exit 1

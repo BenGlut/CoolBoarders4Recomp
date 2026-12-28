@@ -87,7 +87,8 @@ turns of players 3 and 4 not yet). The kit declares 2 players.
 
 ## Plan to 0.1.0
 
-1. A down hill to its finish (the route must steer), and the pace of both editions against a clock.
+1. Done for 0.1.1: the five events of single play reach their results without steering (`tools/run/farm.sh tour`, European disc). Left: the pace of both
+   editions against a clock, the tournament.
 2. The two points above (sound, blocks), then 30 minutes of play (FARM.md 4c).
 3. DualPass HD textures from the player's own disc (C29, C42): done on the European disc (job `tools/run/farm.sh hd`); the American one is read the
    same way, not yet checked in the game.

@@ -5,6 +5,7 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 ## 0.1.1
 
 - With HD textures on, a burst of large flat shapes no longer makes pictures arrive late (engine correction).
+- Down hill, slope style, half pipe and CBX are now played to their results by script, after big air (European disc).
 
 ## 0.1.0 (2026-12-28)
 
