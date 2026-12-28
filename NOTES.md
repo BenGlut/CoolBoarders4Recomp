@@ -57,6 +57,21 @@ To check:
 - In two pictures of that walk, at 0:26 and 0:27 of the race, a tree close to the camera and the left edge are drawn as large blocks. Not yet
   compared with the software renderer.
 
+## Pictures on the disc (2026-12-28, Europe)
+
+Found by asking the running game what it sends to the video memory (`tools/run/vram.py`, engine command `hd_uploads`) and searching those bytes on
+the disc. Read by `tools/assets/cb4_textures.py`.
+
+- Pictures are stored as the video memory takes them: x, y, width in 16 bit words, height (4 x u16), then the words.
+- Member 70 of CD.DAT holds a table; its 8th part is one long file with the mountains one after the other. Per mountain: textures (0,256,1024x192,
+  8 bits, palette in row 160 of the block; 32 x 32 tiles on the left half of rows 0-159, signs and people on the right), panorama (0,448,1024x64)
+  and its palette (640,250,384x1), then a sheet with its own small palettes (896,0,128x250).
+- Front end: backgrounds (0,256,256x240 words = 512x240 dots), each after its palette (0,511,256x1); one sheet of 753x257 words at (256,256) that
+  holds letters, icons and their palettes.
+- Riders: members 1-69 that are packed (u32 size, u32 unpacked, zlib without its check) and start with a (0,0,64x250) picture; their second part
+  is 384 colours a row, the first 256 a palette. The game sends the top 64 rows a second time, so the pack holds that piece too.
+- Not in the pack yet: the letters and icons (the 753x257 sheet and the (896,0) sheet need the palette of each rectangle) and member 1.
+
 ## Players
 
 With one pad TWO PLAYER and FOUR PLAYER are greyed; with two pads both can be chosen, so four players do not need a multitap (seen on the menu; the
@@ -66,7 +81,7 @@ turns of players 3 and 4 not yet). The kit declares 2 players.
 
 1. A down hill to its finish (the route must steer), and the pace of both editions against a clock.
 2. The two points above (sound, blocks), then 30 minutes of play (FARM.md 4c).
-3. DualPass HD textures made from the player's own disc (C29, C42): find the pictures in CD.DAT.
+3. DualPass HD textures made from the player's own disc (C29, C42): tool written, to be checked in the game (job `tools/run/farm.sh hd`).
 4. Kits for macOS, Windows and Linux, proofs and texts.
 
 ## Commands
