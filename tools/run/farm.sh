@@ -2,6 +2,7 @@
 # farm.sh <job>: what one job of shared/pool.py does on a Mac mini: the programs from the discs there, then their runs. The pictures of each run stay in
 # logs/kept/<DISC>-<script>, the reports in logs/farm-*.txt. DISCS="1" or "2" in front limits the job to one edition.
 #   first   generate and build, then 4 minutes of START and CROSS from power-on
+#   routes  generate and build, save options, load them after a restart, a whole race (Europe); the USA menus with memory captures
 #   look    generate and build, then the Europe menus: options, four pads, into a race; pictures in logs/kept, memory in logs/ram
 cd "$(dirname "$0")/../.." || exit 1; mkdir -p logs
 C=psxrecomp/recompiler/build/CMakeCache.txt; [ ! -f $C ] || grep -q "CMAKE_HOME_DIRECTORY:INTERNAL=$PWD/" $C || rm -rf psxrecomp/recompiler/build    # copied from another computer
@@ -16,12 +17,18 @@ case "$1" in
   look)
     for d in ${DISCS:-1 2}; do
       DISC=$d run gen$d tools/run/generate.sh && DISC=$d run build$d tools/run/build.sh || { tail -20 logs/farm-gen$d.txt logs/farm-build$d.txt; exit 1; }
-      grep -l -E 'will run interpreted|links NO static' logs/build-release-$d.log && { echo "disc $d: overlays not translated ahead of time"; bad=1; }
+      grep -l -E "will run interpreted|psx-runtime$([ $d = 2 ] && echo -usa): GAME_OVERLAY_STATIC_C is declared" logs/build-release-$d.log && { echo "disc $d: overlays not translated ahead of time"; bad=1; }
     done
     W="900 START 500 START 500 START 900 sound ram:main"
     run walk-options env DISC=1 tools/run/run.sh build-release tools/run/walk.py "$W DOWN 60 CROSS 200 ram:opt DOWN 30 DOWN 30 DOWN 30 DOWN 30 DOWN 30 DOWN 30 DOWN 30 DOWN 30 TRIANGLE 200 sound"
     run walk-four env DISC=1 PADS=4 tools/run/run.sh build-release tools/run/walk.py "$W DOWN 60 DOWN 60 CROSS 300 CROSS 300 CROSS 300"
     run walk-race env DISC=1 tools/run/run.sh build-release tools/run/walk.py "$W CROSS 200 ram:type CROSS 200 CROSS 200 CROSS 200 CROSS 200 ram:event CROSS 200 CROSS 200 CROSS 300 CROSS 300 CROSS 300 CROSS 1500 sound ram:race UP 300 UP 600 sound START 100 ram:pause DOWN DOWN DOWN DOWN DOWN DOWN" ;;
-  *) echo "first or look"; exit 2 ;;
+  routes)
+    rm -rf saves-test
+    for d in 1 2; do DISC=$d run gen$d tools/run/generate.sh && DISC=$d run build$d tools/run/build.sh || { tail -20 logs/farm-gen$d.txt logs/farm-build$d.txt; exit 1; }; done
+    for s in save load race; do DISC=1 run route-$s tools/run/run.sh build-release tools/run/route_$s.py; grep -E "cards with|sound|VBlanks|unknown|FAIL|screen" logs/farm-route-$s.txt | cut -c1-300 | tail -14; done
+    rm -rf logs/ram; W="900 START 500 START 500 START 900"
+    run walk-usa env DISC=2 tools/run/run.sh build-release tools/run/walk.py "$W ram:us-main CROSS 200 CROSS 200 ram:us-type CROSS 200 CROSS 200 ram:us-event TRIANGLE 100 TRIANGLE 100 TRIANGLE 100 TRIANGLE 100 DOWN 60 CROSS 200 ram:us-options" ;;
+  *) echo "first, look or routes"; exit 2 ;;
 esac
 exit $bad
