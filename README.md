@@ -7,18 +7,34 @@
   No BIOS to find. Built from <i>your own</i> disc.
 </p>
 
+<p align="center">
+  <img src="docs/readme/hero.webp" alt="A rider goes down a snowy mountain past two others, a wooden cabin and frosted trees" width="760">
+</p>
+
+<p align="center"><sub>Recorded from this port, at four times the console's resolution with HD textures on.</sub></p>
+
 > [!IMPORTANT]
 > **You need your own copy of the game.** This project contains no game code or data
 > from the disc. The game is built on your computer from your disc image.
 
 ## Contents
 
+- [What it looks like](#what-it-looks-like)
 - [What works](#what-works)
 - [Play in four steps](#play-in-four-steps)
 - [Controls](#controls)
 - [Troubleshooting](#troubleshooting)
 - For developers: [build from source](#build-from-source), [framework](#framework)
 - [Credits](#credits), [license](#license) and [legal](#legal)
+
+## What it looks like
+
+| | |
+|:---:|:---:|
+| <img src="docs/screenshots/riders.jpg" alt="The start of a run, with two other riders"> | <img src="docs/screenshots/cabin.jpg" alt="A turn between frosted trees and a wooden cabin"> |
+| <img src="docs/screenshots/fall.jpg" alt="A fall, the board in the air"> | <img src="docs/screenshots/slope.jpg" alt="Fast down a narrow part of the slope between fences"> |
+
+<p align="center"><sub>Pictures from this port: European disc, four times the console's resolution, HD textures on.</sub></p>
 
 ## What works
 
