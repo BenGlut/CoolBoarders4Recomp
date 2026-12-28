@@ -19,5 +19,6 @@
     "MOVIE.BIN"
    ]
   }
- ]
+ ],
+ "static_output": "generated/overlays_static.c"
 }

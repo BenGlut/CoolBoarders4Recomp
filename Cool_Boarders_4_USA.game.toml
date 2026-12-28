@@ -36,6 +36,7 @@ known_crc32 = [
 [recompiler]
 seeds = "seeds/ghidra_funcs-disc2.txt"
 out_dir = "generated-disc2"
+aot_profile = "aot/overlays-disc2.json"
 strict = true
 
 [runtime]

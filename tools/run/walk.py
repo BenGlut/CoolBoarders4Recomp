@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """walk.py "<steps>": press what the steps say and take a picture after each; for finding the way through a menu whose memory is not known.
 Steps: a number = wait that many frames; START, CROSS, DOWN, UP, LEFT, RIGHT, TRIANGLE, SQUARE, CIRCLE = press on pad 1 (START@2: on pad 2);
-ram:<name> = keep the 2 MB of memory in logs/ram/<name>.bin (stays on this computer, never in a commit). Pictures in logs/walk."""
+sound = print what the sound output says; ram:<name> = keep the 2 MB of memory in logs/ram/<name>.bin (stays on this computer, never in a commit). Pictures in logs/walk."""
 import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dbg import call, frames, picture
@@ -13,13 +13,15 @@ for _ in range(120):
     except (OSError, ValueError): time.sleep(0.5)
 else: sys.exit('FAILED: the debug server never answered')
 def put(port, b): call('set_input', port=port, buttons=hex(b), connected=1)
-for p in range(1, 5): put(p, 0xFFFF)
+for p in range(1, int(os.environ.get('PADS', '1')) + 1): put(p, 0xFFFF)          # PADS=2 or 4: more pads plugged in
 for i, s in enumerate(sys.argv[1].split()):
     if s.isdigit(): frames(int(s))
+    elif s == 'sound': a = call('audio_stats'); print('sound:', [(t['name'], t['audible'], t['peak'], t['frames']) for t in a['taps']], a.get('out'))
     elif s.startswith('ram:'):
         with open(f'{W}/logs/ram/{s[4:]}.bin', 'wb') as f:
             for a in range(0, 0x200000, 0x1000): f.write(bytes.fromhex(call('read_ram', addr=hex(0x80000000 + a), len=0x1000)['hex']))
     else:
         b, _, p = s.partition('@'); put(int(p or 1), 0xFFFF & ~(1 << BIT[b])); frames(6); put(int(p or 1), 0xFFFF); frames(20)
-    if not s.startswith('ram:'): picture(f'{W}/logs/walk/{i:02d}-{s.replace("@", "-")}.png')
+    if not s.startswith('ram:') and s != 'sound': picture(f'{W}/logs/walk/{i:02d}-{s.replace("@", "-")}.png')
     print(i, s, 'frame', call('frame')['frame'], flush=True)
+print('unknown dispatches:', call('dispatch_stats')); print('interpreted:', call('dirty_ram_stats').get('insns_run'))

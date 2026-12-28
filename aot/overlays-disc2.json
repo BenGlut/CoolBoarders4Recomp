@@ -19,5 +19,6 @@
     "MOVIE.BIN"
    ]
   }
- ]
+ ],
+ "static_output": "generated-disc2/overlays_static.c"
 }
