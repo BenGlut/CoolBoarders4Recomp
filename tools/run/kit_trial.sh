@@ -29,7 +29,7 @@ if [ "$MODE" = sound ]; then
   for d in 1 2; do
     setup $d || exit 1
     DISC=$d run sound$d env PLAYER_VIDEO=1 SOUND=real "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/route_race.py"
-    grep -E "gap|sound:|VBlanks|FAIL" "$OUT/sound$d.txt" | cut -c1-200 | tail -8
+    grep -E "host:|gap|sound:|VBlanks|FAIL" "$OUT/sound$d.txt" | cut -c1-200 | tail -8
   done
 elif [ "$MODE" = play ]; then
   for d in 1 2; do
@@ -44,6 +44,6 @@ elif [ "$MODE" = play ]; then
 else
   setup 1 || exit 1
   DISC=1 run soak env PLAYER_VIDEO=1 SOUND=real SOAK_MIN="${SOAK_MIN:-30}" "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/route_soak.py"
-  grep -E "audio at|events in|SOAK|FAIL|unknown|minute" "$OUT/soak.txt" | cut -c1-200 | tail -40
+  grep -E "host:|audio at|events in|SOAK|FAIL|unknown|minute" "$OUT/soak.txt" | cut -c1-200 | tail -40
 fi
 exit $bad

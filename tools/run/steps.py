@@ -88,6 +88,7 @@ def report():
     """The three figures every route ends with. Fails on code that nobody translated."""
     m = call('dispatch_stats'); print('unknown dispatches:', m); print('interpreter:', call('dirty_ram_stats').get('insns_run'), 'instructions')
     a = call('audio_stats'); o = a.get('out', {}); print('sound:', [(t['name'], t['audible'], t['peak']) for t in a['taps']], 'underruns', o.get('underruns'))
+    h = a['taps'][2]; print(f"host: the sound device took {h['frames'] / h['rate']:.0f} s of sound, the script ran {time.time() - T0:.0f} s ({o.get('mode')})")
     if m.get('miss_total') != 0: fail('code was called that nobody translated')
 
 for _ in range(120):
