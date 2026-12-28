@@ -38,6 +38,7 @@ heard() {
 if [ "$MODE" = sound ]; then
   setup 1 || exit 1
   heard sound1 1
+  DISC=1 run controls "$W/tools/run/run.sh" "$R/build-release" "$W/tools/run/route_controls.py"
   # the same run with the HD textures on, European disc: the kit's own tool makes the pack
   python3 -I "$R/tools/assets/cb4_hdpack.py" "$T"/ISO/*.cue --out "$T/hdpack" --ai > "$OUT/pack.txt" 2>&1 || { tail -5 "$OUT/pack.txt"; exit 1; }
   heard soundhd 1 GAME_HD="$T/hdpack"
