@@ -22,6 +22,8 @@ out_dir = "disc"
 bin_name = "Cool Boarders 4 (Europe).bin"
 cue_name = "Cool Boarders 4 (Europe).cue"
 boot_exe = "SCES_022.83"
+# another pressing of the disc with the same game program is accepted
+known_boot_sha256 = ["171f745cd97c44850f87695176762432a9e6cecd097ca26a3aea6df4a7b76de1"]
 known_sizes = [233184336]
 known_md5 = [
   "0f7d8b831f43e79d5a831b1b412aec63",
