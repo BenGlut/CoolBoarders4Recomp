@@ -6,6 +6,7 @@
 #   events  Big Air on each disc, to its results, with the number of new pictures a second
 #   vram    the video memory and the memory at a few places, for the study of the textures (Europe)
 #   hd      Europe: make the HD pack from the disc (with the AI), then the same menus and run without and with it
+#   film    Europe, measure build, HD, 4x: 30 seconds down the mountain for the film (SEEDS, EVERY, EVENT)
 #   rects   Europe, measure build: the rectangles of texture drawn in the menus and a run, for the sheets of letters and icons
 #   look    generate and build, then the Europe menus: options, four pads, into a race; pictures in logs/kept, memory in logs/ram
 cd "$(dirname "$0")/../.." || exit 1; mkdir -p logs
@@ -48,6 +49,11 @@ case "$1" in
     echo "pack in $(($(date +%s) - s)) s, $(du -sh build-hdpack/pack/cb4-texture-replacements | cut -f1), $(ls build-hdpack/pack/cb4-texture-replacements | wc -l | tr -d ' ') files"; tail -6 logs/farm-pack.txt | cut -c1-200
     run nohd env DISC=1 IR=4x tools/run/run.sh build-release tools/run/route_hd.py; rm -rf logs/kept/sd; cp -R logs/kept/1-route_hd logs/kept/sd
     run hd env DISC=1 IR=4x GAME_HD=build-hdpack/pack tools/run/run.sh build-release tools/run/route_hd.py; grep -E "textured|replacement_count|FAIL|unknown|HD ROUTE" logs/farm-hd.txt | cut -c1-400 ;;
+  film)   # Europe, HD on, 4x: SEEDS (default 4) runs down the mountain; EVERY=150 for a look at a seed, 1 for the film
+    DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh measure || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
+    run pack python3 tools/assets/cb4_hdpack.py ISO/*.cue --out build-hdpack/pack --ai || exit 1
+    rm -rf logs/film
+    for s in ${SEEDS:-4}; do run film$s env DISC=1 IR=4x PSX_X_DEBUG_PAUSE=1 GAME_HD=build-hdpack/pack tools/run/run.sh build-measure tools/run/film.py logs/film/s$s $s; grep -E "FILM|FAIL|filmed|unknown" logs/farm-film$s.txt | tail -4; done ;;
   rects)
     DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh measure || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
     DISC=1 run rects tools/run/run.sh build-measure tools/run/route_rects.py; grep -E "rectangles|screen|reached|FAIL|unknown|RECTS" logs/farm-rects.txt | cut -c1-200 | tail -20 ;;
