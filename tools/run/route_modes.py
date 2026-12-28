@@ -25,7 +25,7 @@ def play(n):
         k += 1
         if k in (1, 3, 6): shot(f'e{n}-race-{k}'); say(f'event {n}: %.1f new pictures a second, one every %.2f VBlanks' % pictures_a_second())
         for p in range(1, PADS + 1): put(p)
-        press('TRIANGLE', after=60)                                                       # past the replay
+        for p in range(1, PADS + 1): press('TRIANGLE', port=p, after=60 // PADS)          # past the replay: each rider's own pad (they take turns)
     say(f'event {n} left after {time.time() - t0:.0f} s, {(frame() - f0) / (time.time() - t0):.2f} VBlanks a second, {sound()[0] - gaps0} sound gap(s), screen "{screen()}"')
 events = 0; last = None; same_screen = 0; steps_left = 300
 while steps_left:
