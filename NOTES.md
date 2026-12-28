@@ -80,6 +80,9 @@ the disc. Read by `tools/assets/cb4_textures.py`.
   member 1, pieces under 8 dots wide or high (the clock's digits, 6 x 7 with soft edges) and the boxes of the top bar (TIME, KPH, RUN, 12 high):
   the first pass turns their letters into lumps. Counts: `docs/hd-coverage.json`.
 
+- Seen on the American disc (0.1.1): in the pause menu, thin dark marks above SOUND and RESTART with HD on (the words are 12 high and stay original;
+  the marks look like the sheet row above bleeding in at 4x). Not fixed.
+
 ## Players
 
 With one pad TWO PLAYER and FOUR PLAYER are greyed; with two pads both can be chosen, so four players do not need a multitap (seen on the menu; the
@@ -90,8 +93,8 @@ turns of players 3 and 4 not yet). The kit declares 2 players.
 1. Done for 0.1.1: the five events of single play reach their results without steering (`tools/run/farm.sh tour`, European disc). Left: the pace of both
    editions against a clock, the tournament.
 2. The two points above (sound, blocks), then 30 minutes of play (FARM.md 4c).
-3. DualPass HD textures from the player's own disc (C29, C42): done on the European disc (job `tools/run/farm.sh hd`); the American one is read the
-   same way, not yet checked in the game.
+3. DualPass HD textures from the player's own disc (C29, C42): done on both discs, counted in the running game (`DISC=2 tools/run/farm.sh hd` for the
+   American one).
 4. Kits for macOS, Windows and Linux, proofs and texts.
 
 ## Commands

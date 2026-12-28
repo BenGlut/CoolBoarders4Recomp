@@ -1,23 +1,80 @@
 {
- "version": "0.1.0",
- "where": "this project's macOS build at 1d851bf on a Mac mini M6, OpenGL at 4x, HD pack made on the same machine by the tool version 3, European disc (SCES-02283), tools/run/route_hd.py, 2026-12-28. The game's screens are in English only.",
+ "version": "0.1.1",
+ "where": "this project's macOS build at 1d851bf on a Mac mini M6, OpenGL at 4x, HD pack made on the same machine by the tool version 3, European disc (SCES-02283), tools/run/route_hd.py, 2026-12-28. The game's screens are in English only. The scenes of the American disc (SCUS-94559): 0.1.1 source build (engine 042dc5e4) on a Mac mini M4, same tool version, 231 pictures, 2026-12-28. The European counts were taken on 0.1.0; the pack tool did not change.",
  "counter": "applied_draws",
  "scenes": {
-  "main menu": [6432, 6432],
-  "choice of the event": [6600, 6732],
-  "sign and board of the event": [6030, 6978],
-  "start of a run": [68079, 68079],
-  "down the slope": [117050, 117050],
-  "further down": [98305, 98305],
-  "pause": [73850, 73850]
+  "main menu": [
+   6432,
+   6432
+  ],
+  "choice of the event": [
+   6600,
+   6732
+  ],
+  "sign and board of the event": [
+   6030,
+   6978
+  ],
+  "start of a run": [
+   68079,
+   68079
+  ],
+  "down the slope": [
+   117050,
+   117050
+  ],
+  "further down": [
+   98305,
+   98305
+  ],
+  "pause": [
+   73850,
+   73850
+  ],
+  "main menu (American disc)": [
+   4896,
+   4896
+  ],
+  "choice of the event (American disc)": [
+   5000,
+   5100
+  ],
+  "sign and board (American disc)": [
+   4500,
+   5204
+  ],
+  "start of a run (American disc)": [
+   79439,
+   79439
+  ],
+  "down the slope (American disc)": [
+   111703,
+   111703
+  ],
+  "further down (American disc)": [
+   61976,
+   61976
+  ],
+  "pause (American disc)": [
+   73450,
+   73450
+  ]
  },
- "files": {"looked_at": 9, "with_pictures": 5, "read_by_the_tool": 1},
+ "files": {
+  "looked_at": 9,
+  "with_pictures": 5,
+  "read_by_the_tool": 1
+ },
  "left_out": [
   "989STUDI.STR, INTRO.STR, IM.STR, DUMMY.STR: films, shown as they are",
   "the small previews of an event's sign and board (91 x 158, 100 x 100, 126 x 89): not stored as one piece on the disc",
   "member 1 of CD.DAT",
   "the clock's digits (6 x 7), other pieces under 8 dots wide or high and the boxes of the top bar (TIME, KPH, RUN, P; 12 high): their soft edges are a dot wide and the first pass turns their letters into lumps"
  ],
- "passes": {"both": 5361, "first_only": 95, "original": 30,
-  "why": "95 pieces under 12 dots wide or high (icons, letters of 15 x 10, menu titles of 141 x 11): too few dots for the AI, which breaks them; the first pass is kept, looked at side by side with the disc's"}
+ "passes": {
+  "both": 5361,
+  "first_only": 95,
+  "original": 30,
+  "why": "95 pieces under 12 dots wide or high (icons, letters of 15 x 10, menu titles of 141 x 11): too few dots for the AI, which breaks them; the first pass is kept, looked at side by side with the disc's"
+ }
 }
