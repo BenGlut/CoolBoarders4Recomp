@@ -5,7 +5,7 @@ jumps now and then: it does not steer. Each sound gap is written with its clock 
 from cb4 import *
 EVENT = int(os.environ.get('EVENT', '3'))
 to_main()
-reach('name', lambda: screen() not in ('main', ''), keys='CROSS', patience=120); say('name entry: screen', screen())
+reach('name', at('name'), keys='CROSS', patience=120)
 reach('event', at('event'), keys='CROSS', patience=120)
 for _ in range(EVENT): press('DOWN', after=40)
 shot('event-chosen')
@@ -14,10 +14,14 @@ shot('race-start')
 print('unknown dispatches at the start:', call('dispatch_stats').get('miss_total'))
 gaps0 = sound()[0]; last = gaps0; t0 = time.time(); f0 = frame(); n = 0
 while time.time() - t0 < 200 and screen() == '':
-    put(1, 'UP'); frames(220); put(1, 'UP+CROSS'); frames(30); put(1, 'UP'); n += 1
+    put(1, 'UP')
+    if n == 0: frames(100); say('in the event: %.1f new pictures a second, one every %.2f VBlanks' % pictures_a_second())
+    else: frames(220)
+    put(1, 'UP+CROSS'); frames(30); put(1, 'UP'); n += 1
     g = sound()[0]
     if g != last: say(f'{stamp()} sound: {g - last} gap(s), {g - gaps0} since the start of the race'); last = g
     shot(f'race-{n:03d}')
+    put(1); press('TRIANGLE', after=60)                                                   # past the replay (NEXT)
 put(1)
 say(f'race left after {time.time() - t0:.0f} s, {(frame() - f0) / (time.time() - t0):.2f} VBlanks a second, screen "{screen()}"'); shot('after')
 for k in range(8):
