@@ -11,7 +11,7 @@ Known: with HD textures on, thin dark marks can show above two words of the paus
 Tried from the macOS kit, by scripts, on a Mac mini M4:
 - 30 minutes of big air events without a stop (European disc, 4x): the console's speed, no gap in the sound;
 - a big air event on each disc, and with the HD textures on the European one: full speed, no gap in the sound;
-- 0.1.0 set up and played, then this version unzipped over it: rebuilt, the memory card unchanged, the options read back, an old save state loaded.
+- 0.1.0 set up and played, then this version unzipped over it: rebuilt, the memory card unchanged, the options read back, an old save state loaded (European disc).
 
 Early version: no person has played it yet. The tournament, several players and a real controller are not tested. Windows and Linux kits are built
 by machines; the Windows one has not been played.
