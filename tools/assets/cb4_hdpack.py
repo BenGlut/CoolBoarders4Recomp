@@ -12,7 +12,7 @@ of the palette."""
 import os, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cb4_rects as r, cb4_textures as t, dualpass as d
-VERSION = 6      # raise it when the pictures change: the launcher then makes the pack again
+VERSION = 7      # raise it when the pictures change: the launcher then makes the pack again
 PIECE = 256      # a large picture is cut into pieces that the AI's pages can hold; each piece sees what lies around it
 
 def names(at, places): return tuple((0, at, x, y, 62, 12) for x, y in places)
@@ -48,7 +48,10 @@ def rects(s, sheet, table, block, add, follow, bar=False):
         # so they are "soft" (the AI takes a smooth curve of the disc's dots; without the AI they stay as on the disc)
         f = int(mode == follow); soft = bar and h == 12
         def make():
-            a = d.Art(w, h, px, pal, small=min(w, h) < 12, follow=f); a.soft = soft; return a
+            a = d.Art(w, h, px, pal, small=min(w, h) < 12, follow=f); a.soft = soft
+            # a letter's dot brighter than the disc's grey would take the box's blue: among grey texels, only grey entries
+            if soft: a.kinds = [not c & 31 == c >> 5 & 31 == c >> 10 & 31 for c in pal]
+            return a
         n = add((w, h, px, pal, f, soft), make)
         if f: sheet.setdefault('index', (mode, {}))[1].setdefault((x, y, w, h), n)
         else: sheet['put'].setdefault((mode, pal), {})[x, y, w, h] = n
