@@ -12,8 +12,14 @@ of the palette."""
 import os, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cb4_rects as r, cb4_textures as t, dualpass as d
-VERSION = 5      # raise it when the pictures change: the launcher then makes the pack again
+VERSION = 6      # raise it when the pictures change: the launcher then makes the pack again
 PIECE = 256      # a large picture is cut into pieces that the AI's pages can hold; each piece sees what lies around it
+
+def names(at, places): return tuple((0, at, x, y, 62, 12) for x, y in places)
+def grid(columns, rows): return [(x, y) for x in columns for y in rows]
+# the riders' names on the sheet of a run: a capture only sees the ones of its run, so they are listed here (place read on the disc's sheet)
+NAMES = names(11696, [(68, 149), (132, 149), (256, 149), (256, 170), (256, 182)] + grid((64, 128, 192), (170, 182, 194, 206, 218)))
+NAMES_US = names(11952, [(256, 104), (68, 159), (132, 159), (256, 159), (192, 180), (192, 192)] + grid((64, 128), (180, 192, 204, 216, 228)))
 
 def piece(full, W, H, pal, x, y, w, h, across):
     """the Art of the rectangle of a picture that goes on around it. across: the picture's left and right edges join (the panorama)"""
@@ -33,14 +39,17 @@ def rects(s, sheet, table, block, add, follow, bar=False):
     for mode, at, x, y, w, h in table:
         per = 4 if mode == 0 else 2
         if x + w > s.words * per or y + h > s.h: continue
-        # the clock's digits (6 x 7) and the boxes of the top bar (TIME, KPH, RUN #1: 12 high) have soft edges a dot wide: the first pass turns
-        # their letters into lumps, they stay as on the disc
-        if min(w, h) < 8 or (bar and h == 12): continue
+        if min(w, h) < 8: continue                       # the clock's digits (6 x 7): too few dots, they stay as on the disc
         pal = struct.unpack_from('<%dH' % (16 if mode == 0 else 256), block, at * 2)
         if mode == 0: px = bytes(s.data[(y + j) * W + i // 2] >> (i & 1) * 4 & 15 for j in range(h) for i in range(x, x + w))
         else: px = b''.join(s.data[(y + j) * W + x:(y + j) * W + x + w] for j in range(h))
         if not any(pal[v] for v in set(px)): continue
-        f = int(mode == follow); n = add((w, h, px, pal, f), lambda: d.Art(w, h, px, pal, small=min(w, h) < 12, follow=f))
+        # the boxes of the top bar and the riders' names (12 high) have soft edges a dot wide: the first pass would turn their letters into lumps,
+        # so they are "soft" (the AI takes a smooth curve of the disc's dots; without the AI they stay as on the disc)
+        f = int(mode == follow); soft = bar and h == 12
+        def make():
+            a = d.Art(w, h, px, pal, small=min(w, h) < 12, follow=f); a.soft = soft; return a
+        n = add((w, h, px, pal, f, soft), make)
         if f: sheet.setdefault('index', (mode, {}))[1].setdefault((x, y, w, h), n)
         else: sheet['put'].setdefault((mode, pal), {})[x, y, w, h] = n
 
@@ -50,7 +59,7 @@ def read(source, only, say):
         if key not in known: known[key] = len(arts); arts.append(make())
         return known[key]
     disc = t.Disc(source)
-    UI, HUD, OWN, TILES = (r.UI_US, r.HUD_US, r.HUD_OWN_US, r.TILES_US) if disc.american else (r.UI, r.HUD, r.HUD_OWN, r.TILES)
+    UI, HUD, OWN, TILES = (r.UI_US, r.HUD_US, r.HUD_OWN_US + NAMES_US, r.TILES_US) if disc.american else (r.UI, r.HUD, r.HUD_OWN + NAMES, r.TILES)
     for s in t.textures(disc):
         if only and s.kind not in only.split(','): continue
         crc = zlib.crc32(s.data); W = s.words * 2; full = s.data
