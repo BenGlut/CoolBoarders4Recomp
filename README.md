@@ -66,7 +66,7 @@
 | **BIOS** | None to find: the free OpenBIOS is built in |
 
 This is an **early version**. Scripts played it on macOS (Apple Silicon); no person has played it yet, and a real controller
-is not tested. The Windows kit is not played. Linux: installed from the kit on a fresh Ubuntu 24.04 (x86-64) with the packages below; the game starts.
+is not tested. On a Windows 11 PC (Core i5-6500, Intel HD Graphics 530) a script built the 0.1.1 kit, went through the menus and down the start of a slope (speed and sound were not measured there). Linux: installed from the kit on a fresh Ubuntu 24.04 (x86-64) with the packages below; the game starts.
 Speed, sound and a graphics card were not tested there. [NOTES.md](NOTES.md) says what is known.
 Tell us how far you get: [open an issue](https://github.com/BenGlut/CoolBoarders4Recomp/issues) with your system and the place
 in the game.
