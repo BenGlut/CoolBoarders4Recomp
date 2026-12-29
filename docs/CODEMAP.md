@@ -1,6 +1,6 @@
 # Code map: Cool Boarders 4
 
-Written by a script before each commit; do not edit. A better line here = a better first sentence in the file.
+Written by a script before each commit (format 2); do not edit. A better line here = a better first sentence in the file.
 
 Version 0.3.0. psxrecomp 315e3cd647; recomp-ui c40e9d59d1
 
@@ -111,6 +111,17 @@ Version 0.3.0. psxrecomp 315e3cd647; recomp-ui c40e9d59d1
 - [video] renderer="opengl"; aspect_ratio="4:3"; dithering="off"
 - [controller] default_mode="digital"
 - [netplay] require_cue=true; required_tracks=1; required_disc_fp="ff87d27524a42c4f1d217637837867fb29183f6bed6
+
+## Names and addresses of the game
+By edition (the column DISC of the table above; 1 = `game.toml`). Empty = not known yet.
+
+| name | 1 | 2 | where |
+|---|---|---|---|
+| main | 0x800d05c8 |  | `tools/run/cb4.py` |
+| name | 0x800d0668 |  | `tools/run/cb4.py` |
+| event | 0x800d1f28 |  | `tools/run/cb4.py` |
+| options | 0x800d2020 |  | `tools/run/cb4.py` |
+| MENU | 0x800d5d98 | 0x800d62b0 | `tools/run/cb4.py` |
 
 ## Addresses of the game, where they are used
 A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above. For another edition: `tools/study/two_programs.py`.
