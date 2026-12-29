@@ -8,7 +8,10 @@ Cool Boarders 4 Recompiled 0.3.1. A repair of the HD textures; nothing else chan
 Updating from 0.3.0: unzip over your folder, open the program of your disc and click "Generate & rebuild". Your saves, your mods and your pack stay.
 
 Tried by scripts from the macOS kit on a Mac mini M4 (European disc, HD textures on, through the launcher's Play):
-@PROOF@
+- A first start with no pack makes it (5 minutes here). The second start keeps it: the game ran after 4 seconds, no file of the pack changed.
+- Updated over 0.3.0 with its pack: kept, the game ran after 6 seconds, no file of the pack changed.
+- A pack marked as version 3 (the number of 0.1.1) was made again once, then kept.
+- The 0.3.0 kit in the same test made its pack again at its second start: that is the defect.
 
 The game and its engine are the same as in 0.3.0: play, speed and sound were measured with 0.3.0 and earlier and not again. 30 minutes of big air
 events without a gap in the sound were measured with 0.1.1 (European disc).
