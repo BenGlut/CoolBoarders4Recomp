@@ -15,4 +15,5 @@ Measured with 0.1.1 and not again (the engine is the same): 30 minutes of big ai
 on each disc from the kit.
 
 Early version: no person has played it yet. A real controller is not tested. Windows and Linux kits are built
-by machines; the Windows one has not been played.
+by machines. On a Windows 11 PC a script built the 0.1.1 kit and went down the start of a slope (speed and sound not measured); this version was not
+tried there.
