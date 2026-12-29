@@ -66,6 +66,17 @@ case "$1" in
     echo "pack in $(($(date +%s) - s)) s, $(du -sh build-hdpack/pack/cb4-texture-replacements | cut -f1), $(ls build-hdpack/pack/cb4-texture-replacements | wc -l | tr -d ' ') files"; tail -6 logs/farm-pack.txt | cut -c1-200
     run nohd env DISC=$D IR=4x tools/run/run.sh build-release tools/run/route_hd.py; rm -rf logs/kept/sd; cp -R logs/kept/$D-route_hd logs/kept/sd
     rm -rf logs/stills; run hd env DISC=$D IR=4x GAME_HD=build-hdpack/pack tools/run/run.sh build-release tools/run/route_hd.py; grep -E "textured|replacement_count|FAIL|unknown|HD ROUTE" logs/farm-hd.txt | cut -c1-400 ;;
+  take)   # the site's two sides of one run down the mountain (SEED, default 7), 30 s each: HD on and dithering off, then the same state as the console shows it
+    DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh measure || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
+    run pack python3 tools/assets/cb4_hdpack.py ISO/*.cue --out build-hdpack/pack --ai || exit 1
+    rm -rf logs/take; mkdir -p logs/take/stills
+    jpg() { mkdir -p logs/take/$1.jpg && sips -s format jpeg -s formatOptions 92 logs/take/$1/*.png --out logs/take/$1.jpg >/dev/null || exit 1
+      for f in logs/take/$1/f??[05]0.png; do cp $f logs/take/stills/$1-$(basename $f); done; rm -rf logs/take/$1; mv logs/take/$1.jpg logs/take/$1; }
+    for s in hd original; do
+      if [ $s = hd ]; then set -- GAME_HD=build-hdpack/pack PSX_DITHERING=0; else set -- PSX_DITHERING=1; fi
+      run take$s env DISC=1 IR=4x SIDE=$s PSX_X_DEBUG_PAUSE=1 "$@" tools/run/run.sh build-measure tools/run/film.py logs/take ${SEED:-7}; ok=$?
+      grep -E "window:|FILM|FAIL|filmed|unknown|memory" logs/farm-take$s.txt | tail -6; [ $ok = 0 ] || exit 1; jpg $s
+    done; du -sh logs/take/*; ls logs/take/hd | wc -l ;;
   film)   # Europe, HD on, 4x: SEEDS (default 4) runs down the mountain; EVERY=150 for a look at a seed, 1 for the film
     DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh measure || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
     run pack python3 tools/assets/cb4_hdpack.py ISO/*.cue --out build-hdpack/pack --ai || exit 1
