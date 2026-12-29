@@ -58,7 +58,7 @@ elif [ "$MODE" = update ]; then
   setup 1 || exit 1
   v=$(cat "$R/build-release/psx_game_version.txt"); echo "version built: $v"; [ "$v" = "$(unzip -p "$NEW" VERSION | tr -d '[:space:]')" ] || { echo "FAILED: not the new version"; bad=1; }
   ( cd "$R" && find saves -type f -exec shasum {} + | sort -k2 ) | diff - "$OUT/saves-before.txt" && echo "saves: unchanged" || bad=1
-  go load "$W/tools/run/route_load.py"; go stateload "$W/tools/run/route_state.py" load; grep -h -E "load:|after the load|STATE" "$OUT/stateload.txt" | head -4
+  go load "$W/tools/run/route_load.py"; go stateload "$W/tools/run/route_state.py" load; grep -h -E "dithering|load:|after the load|STATE" "$OUT/state.txt" "$OUT/stateload.txt" | head -8
   ls "$R/saves" | head
 elif [ "$MODE" = play ]; then
   for d in 1 2; do

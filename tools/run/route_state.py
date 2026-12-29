@@ -4,6 +4,8 @@ version is still there, and works, after the update)."""
 import sys
 from cb4 import *
 to_main()
+mode = call('dithering').get('mode'); say(f'dithering mode {mode} (1 on, 0 off)')      # 0.3.0: off for a player who never chose, updates included
+if sys.argv[1] == 'load' and mode != 0: fail('dithering is not off after the update')
 if sys.argv[1] == 'save':
     reach('name', at('name'), keys='CROSS', patience=120); reach('event', at('event'), keys='CROSS', patience=120)
     for _ in range(3): press('DOWN', after=40)
