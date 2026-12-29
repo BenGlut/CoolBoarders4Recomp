@@ -7,9 +7,12 @@ Cool Boarders 4 Recompiled 0.2.0.
 Updating from 0.1.1: unzip over your folder, open the program of your disc and click "Generate & rebuild". Your saves and mods stay.
 
 Tried from the macOS kit, by scripts, on a Mac mini M4:
-- 30 minutes of big air events without a stop (European disc, 4x): the console's speed, no gap in the sound;
-- a big air event on each disc, and with the HD textures on the European one: full speed, no gap in the sound;
-- 0.1.0 set up and played, then this version unzipped over it: rebuilt, the memory card unchanged, the options read back, an old save state loaded (European disc).
+- 0.1.1 set up and played, then this version unzipped over it: rebuilt, the memory card unchanged, the options read back, an old save state loaded
+  (European disc);
+- five minutes of big air events with this version (European disc, 4x): the console's speed, no gap in the sound.
+
+Measured with 0.1.1 and not again (the engine is the same): 30 minutes of big air events without a gap in the sound (European disc), and a big air event
+on each disc from the kit.
 
 Early version: no person has played it yet. A real controller is not tested. Windows and Linux kits are built
 by machines; the Windows one has not been played.

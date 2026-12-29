@@ -59,7 +59,7 @@
 |---|---|
 | **Two editions** | European disc (SCES-02283) and American disc (SCUS-94559), one program for each. The American one shows about 30 new pictures a second, the European one about 25: take the American disc if you have both |
 | **Events** | Down hill, slope style, half pipe, big air and CBX, each played to its results by script on the European disc; big air on the American one too. A whole tournament played to its final standings on the European disc |
-| **Speed and sound** | 30 minutes of Big Air events from the macOS kit, at the console's speed, without a gap in the sound (European disc, four times the console's resolution) |
+| **Speed and sound** | Big Air events from the macOS kit at the console's speed, without a gap in the sound: five minutes with this version, 30 minutes with 0.1.1, which has the same engine (European disc, four times the console's resolution) |
 | **Memory card** | Options and records saved, then loaded after a restart, on both discs |
 | **HD textures** | Made on your computer from your own disc: mountains, skies, riders and menus. Off until you switch them on in the launcher's **Mods** page. A few small menu pictures stay as on the disc |
 | **Several players** | Two and four players, each played through a down hill race to the save of the records by script on the European disc, with two controllers; not tried by a person |

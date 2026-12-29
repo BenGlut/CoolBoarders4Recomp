@@ -111,7 +111,7 @@ state = "Every textured shape of the run down the mountain uses a new texture, 8
 
 [[status]]
 area = "Speed and sound"
-state = "30 minutes of events by script at the console's speed (49.74 steps a second of 50) without a gap in the sound, on a Mac mini (M4), European disc"
+state = "30 minutes of events by script at the console's speed (49.74 steps a second of 50) without a gap in the sound, on a Mac mini (M4), European disc; measured with 0.1.1, the engine is unchanged"
 
 [[status]]
 area = "Films"
