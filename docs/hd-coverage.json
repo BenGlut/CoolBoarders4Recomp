@@ -1,6 +1,6 @@
 {
- "version": "0.1.1",
- "where": "this project's macOS build at 1d851bf on a Mac mini M6, OpenGL at 4x, HD pack made on the same machine by the tool version 3, European disc (SCES-02283), tools/run/route_hd.py, 2026-12-28. The game's screens are in English only. The scenes of the American disc (SCUS-94559): 0.1.1 source build (engine 042dc5e4) on a Mac mini M4, same tool version, 231 pictures, 2026-12-28. The European counts were taken on 0.1.0; the pack tool did not change.",
+ "version": "0.2.0",
+ "where": "The scenes of the American disc (SCUS-94559): the source build with the tool of commit c541d4b (engine 042dc5e4) on a Mac mini M4, OpenGL at 4x, its own tables of letters, 2026-12-28. The European disc (SCES-02283): counted on 0.1.0; the pack tool changed for the American disc only since, the European tables and pictures are the same. The game's screens are in English only.",
  "counter": "applied_draws",
  "scenes": {
   "main menu": [
@@ -44,20 +44,20 @@
    5204
   ],
   "start of a run (American disc)": [
-   79439,
-   79439
+   78557,
+   78557
   ],
   "down the slope (American disc)": [
-   111703,
-   111703
+   121892,
+   121892
   ],
   "further down (American disc)": [
-   61976,
-   61976
+   62211,
+   62211
   ],
   "pause (American disc)": [
-   73450,
-   73450
+   52650,
+   52650
   ]
  },
  "files": {

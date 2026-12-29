@@ -119,14 +119,14 @@ state = "The intro film plays on both discs; the other films are not checked"
 
 [[status]]
 area = "The tournament, two and four players"
-state = "Not checked"
+state = "Played to the end by a script on macOS with the European disc, not by a person"
 
 [[status]]
 area = "Controllers and sound, tried by a person"
 state = "Not tested"
 
 [[known_issues]]
-text = "The events were played to their results by a script only; the tournament is not tested."
+text = "The events, the tournament and games for several players were played by a script only, not by a person."
 
 [[known_issues]]
 text = "A few small menu pictures are not in the HD pack."

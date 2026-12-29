@@ -88,17 +88,21 @@ the disc. Read by `tools/assets/cb4_textures.py`.
 
 ## Players
 
-With one pad TWO PLAYER and FOUR PLAYER are greyed; with two pads both can be chosen, so four players do not need a multitap (seen on the menu; the
-turns of players 3 and 4 not yet). The kit declares 2 players.
+With one pad TWO PLAYER and FOUR PLAYER are greyed; with two pads both can be chosen (the engine has two ports, and the kit declares 2 players).
+`MODES="two four tourney" tools/run/farm.sh modes` plays them (European disc, `tools/run/route_modes.py`):
 
-## Plan to 0.1.0
+- Two players: split screen, each rider picked with their own pad, down hill to the results, records saved.
+- Four players: down hill with the same two pads, the riders two by two in turn, to the save of the records.
+- Tournament (easy, the first mountain): five events, the standings after each, "final tournament standings", then the game asks for the game type again.
+  The script never steers, so it ends fourth: nothing further is unlocked, and the later mountains of a tournament are not tried.
+- Without a window (`GAME_WINDOW=--headless`) the game runs about eight times faster: a tournament fits in one job. No speed or sound counts there.
+- The save asks "overwrite file?" with NO selected: the script sees the loop of screens and presses UP first.
 
-1. Done for 0.1.1: the five events of single play reach their results without steering (`tools/run/farm.sh tour`, European disc). Left: the pace of both
-   editions against a clock, the tournament.
-2. The two points above (sound, blocks), then 30 minutes of play (FARM.md 4c).
-3. DualPass HD textures from the player's own disc (C29, C42): done on both discs, counted in the running game (`DISC=2 tools/run/farm.sh hd` for the
-   American one).
-4. Kits for macOS, Windows and Linux, proofs and texts.
+## Plan after 0.1.0
+
+1. Done for 0.1.1: the five events of single play reach their results without steering (`tools/run/farm.sh tour`, European disc). Done for 0.2.0: the
+   tournament, two and four players, the American disc's own letters in HD. Left: the pace of both editions against a clock.
+2. Other mods.
 
 ## Commands
 
