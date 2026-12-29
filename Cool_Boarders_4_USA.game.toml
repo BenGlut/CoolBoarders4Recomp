@@ -49,6 +49,10 @@ overlay_cache = true
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+# The console's dithering draws its 4x4 pattern on the console's own grid: at 4x every dot is 4 dots wide and shows as a checkerboard on the
+# snow. Off shows no colour bands here (snow, sky, shadows and the pause menu compared, HD on, 2026-12-29). A player who wants the console's look
+# picks Display > Dithering in the game's menu.
+dithering = "off"
 
 [controller]
 default_mode = "digital"

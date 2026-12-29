@@ -102,7 +102,8 @@ With one pad TWO PLAYER and FOUR PLAYER are greyed; with two pads both can be ch
 
 1. Done for 0.1.1: the five events of single play reach their results without steering (`tools/run/farm.sh tour`, European disc). Done for 0.2.0: the
    tournament, two and four players, the American disc's own letters in HD. Left: the pace of both editions against a clock.
-2. Dithering: compared for the next version (`DITHER=1 tools/run/farm.sh hd`, pictures in logs/dither).
+2. 0.3.0: `dithering = "off"` in both editions (rule C92: the grid shows as a checkerboard on the snow at 4x; off shows no bands). Engine
+   315e3cd6 (HD kept after a save state).
 3. Other mods.
 
 ## Commands

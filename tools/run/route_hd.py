@@ -13,9 +13,9 @@ def read():
 def place(name):
     global old
     frames(100); shot(('hd-' if ON else 'sd-') + name)
-    if os.environ.get('DITHER'):    # rule C92: the same place in the three dithering modes (1 on the console's grid, 0 off, 2 fine)
+    if os.environ.get('DITHER'):    # rule C92: the same place in the three dithering modes (1 on the console's grid, 0 off, 2 fine); 6 VBlanks: the screen is one game frame behind
         os.makedirs(f'{W}/logs/dither', exist_ok=True)
-        for m in (1, 0, 2): call('dithering', mode=m); frames(2); call('screenshot_hires', path=f"{W}/logs/dither/{'hd' if ON else 'sd'}-{name}-{m}.png")
+        for m in (1, 0, 2): call('dithering', mode=m); frames(6); call('screenshot_hires', path=f"{W}/logs/dither/{'hd' if ON else 'sd'}-{name}-{m}.png")
         call('dithering', mode=1)
     if not ON: return
     os.makedirs(f'{W}/logs/stills', exist_ok=True)                                        # the picture at the internal resolution, for the page of the game
