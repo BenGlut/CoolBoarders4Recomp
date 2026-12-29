@@ -6,6 +6,7 @@ Everything sits in CD.DAT: a table of u32 offsets (71 members), then the members
                 in row 160 of the block; rows 0 to 159: 32 x 32 tiles on the left half, signs and people on the right), its panorama (0, 448, 1024 x 64;
                 8 bits, 2048 x 64 dots) and the panorama's palette (640, 250, 384 x 1). The front end has its backgrounds (0, 256, 256 x 240; 8 bits,
                 512 x 240 dots), each after its palette (0, 511, 256 x 1).
+  member 1      the pictures of the front end that are unpacked one at a time (182 x 158 event signs, 200 x 100 boards...): see previews().
   members 1-69  some are packed (u32 size packed, u32 size unpacked, zlib without its check). Those with two entries whose first is (0, 0, 64, 250)
                 are riders: a picture of 128 x 250 dots, then rows of 384 colours, the first 256 of each being a palette for it. The long file of the
                 mountains holds riders too, unpacked: the ones each mountain brings.
@@ -90,6 +91,15 @@ def unpack(b):
     except zlib.error: return None
     return r if len(r) == u32(b, 4) else None
 
+def previews(b):
+    """member 1: the pictures that the front end unpacks one at a time (event signs, boards and a few small ones). A table of offsets; each entry:
+    u16 width, u16 height, u8 1, 3 bytes, a palette of 256 colours, u32 size packed, u32 size unpacked, zlib without its check."""
+    offs = table(b)
+    for s, e in zip(offs, offs[1:] + [len(b)]):
+        if e - s < 528: continue
+        w, h, kind = struct.unpack_from('<HHB', b, s); d = unpack(b[s + 520:e])
+        if kind == 1 and not w & 1 and d and len(d) == w * h: yield Sheet('preview', w // 2, h, d, [colours(b, s + 8)])
+
 def rider(r, o):
     """the rider whose record starts at o: u32 2, the offsets of its picture and of its palettes, from o"""
     if len(r) < o + 32028 or u32(r, o) != 2: return None
@@ -114,6 +124,7 @@ def textures(disc):
     dat = disc.read(*disc.files['CD.DAT']); top = table(dat)
     if len(top) != 71: raise ValueError('CD.DAT is not the one of Cool Boarders 4 (%d members)' % len(top))
     m = dat[top[70]:]; big = m[table(m)[7]:]
+    yield from previews(dat[top[1]:top[2]])
     yield from riders(dat, top, big)
     yield from backgrounds(big)
     yield from interface(big)

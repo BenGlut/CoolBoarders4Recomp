@@ -12,7 +12,7 @@ of the palette."""
 import os, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cb4_rects as r, cb4_textures as t, dualpass as d
-VERSION = 4      # raise it when the pictures change: the launcher then makes the pack again
+VERSION = 5      # raise it when the pictures change: the launcher then makes the pack again
 PIECE = 256      # a large picture is cut into pieces that the AI's pages can hold; each piece sees what lies around it
 
 def piece(full, W, H, pal, x, y, w, h, across):
@@ -85,4 +85,4 @@ def read(source, only, say):
 
 if __name__ == '__main__':
     d.run(d.Tool('Cool Boarders 4', 'cb4_hdpack.py', VERSION, 'cb4-texture-replacements', read, __doc__, few=300,
-                 only=('--only', 'only these kinds of picture, for a test: rider,background,tiles,panorama,ui,hud')))
+                 only=('--only', 'only these kinds of picture, for a test: preview,rider,background,tiles,panorama,ui,hud')))
