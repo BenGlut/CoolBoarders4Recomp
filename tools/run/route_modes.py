@@ -45,9 +45,10 @@ while steps_left:
     if same_screen < 2: say(f'screen "{s}"'); shot(f'e{events}-screen')
     if same_screen > 25: shot('stuck'); fail(f'the screen "{s}" does not go on')
     seen.append(s); del seen[:-8]
-    # two screens that send back to each other: "overwrite file?" answers NO by default, then asks for the block again
-    if same_screen == 0 and seen.count(s) >= 3 and len(set(seen)) == 2: press('UP', port=1, after=60); say('UP, then')
+    # two or three screens that send back to each other: "overwrite file?" answers NO by default, then asks for the block again
+    if same_screen == 0 and seen.count(s) >= 3 and len(set(seen)) <= 3: press('UP', port=1, after=60); say('UP, then')
     press('CROSS', port=1 + same_screen // 3 % PADS, after=150)
+else: fail('the screens after the events did not come to an end')
 shot('end'); say(f'{events} event(s), screen "{screen()}"')
 report(); print('sound gaps in all:', sound()[0], 'dropped:', sound()[1])
 if not events or (not wanted and screen() != 'main'): fail('the events were not all played to their end')
