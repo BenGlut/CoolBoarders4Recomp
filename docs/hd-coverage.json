@@ -1,35 +1,35 @@
 {
- "version": "0.3.0",
- "where": "Source build at four times the console's resolution (OpenGL) on a Mac mini M4, engine 315e3cd6, 2026-12-29: each disc with the pack made from it, its own tables of letters. European disc (SCES-02283) counted with pack version 6, American disc (SCUS-94559) with pack version 7, which differs from 6 only in the colour of the letters of the top bar. The game's screens are in English only.",
+ "version": "0.3.1",
+ "where": "Source build at four times the console's resolution (OpenGL) on a Mac mini M4, engine 315e3cd6, 2026-12-30: each disc with the pack made from it (pack version 7), its own tables of letters. The game's screens are in English only.",
  "counter": "applied_draws",
  "scenes": {
   "main menu": [
-   6528,
-   6528
+   6432,
+   6432
   ],
   "choice of the event": [
-   6936,
-   6936
+   6834,
+   6834
   ],
   "sign and board of the event": [
    6978,
    6978
   ],
   "start of a run": [
-   76850,
-   76850
+   67465,
+   67465
   ],
   "down the slope": [
-   121973,
-   121973
+   117125,
+   117125
   ],
   "further down": [
-   81278,
-   81278
+   71837,
+   71837
   ],
   "pause": [
-   104397,
-   104397
+   75200,
+   75200
   ],
   "main menu (American disc)": [
    4800,
@@ -48,16 +48,16 @@
    60065
   ],
   "down the slope (American disc)": [
-   112013,
-   112013
+   112495,
+   112495
   ],
   "further down (American disc)": [
-   93446,
-   93446
+   94291,
+   94291
   ],
   "pause (American disc)": [
-   87400,
-   87400
+   98787,
+   98787
   ]
  },
  "files": {
