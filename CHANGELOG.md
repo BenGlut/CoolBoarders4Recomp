@@ -2,6 +2,14 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.3.0 (2026-12-29)
+
+- Dithering is now off by default: at high resolution the console's pattern showed as a checkerboard on the snow. Display > Dithering in the game's
+  menu brings it back.
+- With HD textures on, the event signs, the boards to choose from and the other pictures of the menus are now in HD too, on both discs. The game
+  makes the pack again once.
+- With HD textures on, loading a save state no longer drops the pictures back to the console's own (engine correction).
+
 ## 0.2.0 (2026-12-29)
 
 - A whole tournament, and games for two and four players, are now played to the end by script (European disc).

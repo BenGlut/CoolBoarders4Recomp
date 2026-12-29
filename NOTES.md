@@ -76,9 +76,14 @@ the disc. Read by `tools/assets/cb4_textures.py`.
   (coordinates only, made by `tools/run/route_rects.py` and `vram.py`). Where the palette cannot be told from the disc, the pack holds an index
   picture that follows any palette.
 - HD pack on the European disc (2026-12-28): in the race, every textured draw takes an HD picture (68,000 to 116,000 a view); menus 87 to 100 %.
-  What stays original: the small previews of an event's sign and board (91 x 158, 100 x 100, 126 x 89, not stored as one piece on the disc),
-  member 1, pieces under 8 dots wide or high (the clock's digits, 6 x 7 with soft edges) and the boxes of the top bar (TIME, KPH, RUN, 12 high):
-  the first pass turns their letters into lumps. Counts: `docs/hd-coverage.json`.
+  What stays original: pieces under 8 dots wide or high (the clock's digits, 6 x 7 with soft edges) and the boxes of the top bar (TIME, KPH,
+  RUN, rider names; 12 high): the first pass turns their letters into lumps. The AI alone makes them clean when its input is a Catmull-Rom x2 and
+  not the first pass (`hero/hd-bar.png`): that needs an option in the common `dualpass.py` (asked of Master Recomp, 2026-12-29).
+  Counts: `docs/hd-coverage.json`.
+- CD.DAT member 1 (0.3.0): the pictures that the front end unpacks one at a time (the game calls them "RLE pictures"; they are zlib): 13 event
+  signs (182 x 158), 46 boards on the European disc and 44 on the American (200 x 100), and 12 to 14 small ones, all 256 colours. A table of
+  offsets; each entry: u16 width, u16 height, u8 1, 3 bytes, the palette, u32 size packed, u32 size unpacked, zlib without its check.
+  `vram.py` and the upload hashes showed them (91 x 158 words is 182 dots wide).
 
 - The American sheets of letters and icons are laid out differently from the European ones: each disc has its own tables in `cb4_rects.py`
   (`tools/run/farm.sh rects`, then `tools/assets/rects_from_capture.py`). Up to 0.1.1 the American disc used the European tables; with its own, the
