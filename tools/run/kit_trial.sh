@@ -11,7 +11,7 @@ P="$(cd "$(dirname "$0")/../.." && pwd)"; MODE="${1:-play}"; T="$P/work/trial-$M
 export CB4_PORT=4589; [ "$MODE" = soak ] && export CB4_PORT=4489; [ "$MODE" = sound ] && export CB4_PORT=4689; [ "$MODE" = update ] && export CB4_PORT=4789    # not 4389: the other jobs of this project use it
 Z="$(ls -t "$P"/dist/*macos-arm64.zip 2>/dev/null | head -1)"; [ -n "$Z" ] || { echo "no macOS kit in dist/"; exit 1; }
 echo "kit $(basename "$Z") $(shasum -a 256 "$Z" | cut -c1-16)"
-NEW="$Z"; if [ "$MODE" = update ]; then Z="$(ls "$P"/dist/previous/*macos-arm64.zip | head -1)"; [ -n "$Z" ] || { echo "no previous kit in dist/previous/"; exit 1; }; echo "over $(shasum -a 256 "$Z" | cut -c1-16)"; fi
+NEW="$Z"; if [ "$MODE" = update ]; then Z="$(ls "$P"/dist/previous/*macos-arm64.zip | sort -V | tail -1)"; [ -n "$Z" ] || { echo "no previous kit in dist/previous/"; exit 1; }; echo "over $(shasum -a 256 "$Z" | cut -c1-16)"; fi
 rm -rf "$T" "$OUT"; mkdir -p "$T/tools" "$T/kit" "$OUT"; cp -R "$P/tools/run" "$T/tools/"; ln -s "$P/ISO" "$T/ISO"; unzip -q "$Z" -d "$T/kit" || exit 1
 . "$T/tools/run/env.sh"                       # W is now the trial's folder
 keep() { cp -R "$W/logs/kept" "$OUT/pictures" 2>/dev/null; cp "$W/logs/soak.json" "$W/logs/game.log" "$OUT/" 2>/dev/null; rm -rf "$R/build-recompiler" "$R/psxrecomp/recompiler/build"; }
