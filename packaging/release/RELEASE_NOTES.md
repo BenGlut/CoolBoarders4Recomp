@@ -1,21 +1,17 @@
-Cool Boarders 4 Recompiled 0.3.0.
+Cool Boarders 4 Recompiled 0.3.1. A repair of the HD textures; nothing else changes.
 
-- Dithering is now off by default: at high resolution the console's pattern showed as a checkerboard on the snow. Display > Dithering in the game's
-  menu brings it back.
-- With HD textures on, the event signs, the boards to choose from, the other pictures of the menus, the top bar of a run and the riders' names are
-  now in HD too. The small figures of the clock and of the bar stay as on the disc. The game makes the pack again once.
-- With HD textures on, loading a save state no longer drops the pictures back to the console's own.
+- What was wrong since 0.2.0: with HD textures on, the pack was made again at every start of the game. The launcher expected another version of the
+  pack than the one its tool writes.
+- For the same reason, a pack made by 0.1.1 was never replaced: its player did not get the newer pictures.
+- Now the pack is made once, and again only when its pictures change.
 
-Updating from 0.2.0: unzip over your folder, open the program of your disc and click "Generate & rebuild". Your saves and mods stay.
+Updating from 0.3.0: unzip over your folder, open the program of your disc and click "Generate & rebuild". Your saves, your mods and your pack stay.
 
-Tried by scripts on a Mac mini M4, from a macOS kit that differs from this one only in the colour of the letters of the top bar:
-- 0.2.0 set up and played, then this version unzipped over it: rebuilt, the memory cards unchanged, an old save state loaded (European disc);
-- five minutes of big air events (European disc, 4x): the console's speed, no gap in the sound.
+Tried by scripts from the macOS kit on a Mac mini M4 (European disc, HD textures on, through the launcher's Play):
+@PROOF@
 
-HD counted in a source build with this version's pictures: in the menus, a run and the pause of both discs, every textured surface is in HD. The
-riders' names did not come up on screen in the test runs: they were compared with the disc's in the pack itself.
-
-Measured with 0.1.1 and not again: 30 minutes of big air events without a gap in the sound (European disc).
+The game and its engine are the same as in 0.3.0: play, speed and sound were measured with 0.3.0 and earlier and not again. 30 minutes of big air
+events without a gap in the sound were measured with 0.1.1 (European disc).
 
 Early version: no person has played it yet. A real controller is not tested. Windows and Linux kits are built by machines; a machine checks that the
 Windows kit unpacks and starts, without a disc. This version was not set up or played on Windows or Linux.

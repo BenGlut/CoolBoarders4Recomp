@@ -28,7 +28,7 @@ using namespace PSXRecompV4;
 namespace {
 
 constexpr const char* kTool = "cb4_hdpack.py";
-constexpr int kToolVersion = 3; /* VERSION in cb4_hdpack.py */
+constexpr int kToolVersion = CB4_PACK_VERSION; /* VERSION in cb4_hdpack.py, read by CMakeLists.txt */
 
 struct Pack {
     bool present = false, ours = false, ai_failed = false;

@@ -76,8 +76,17 @@ endfunction()
 
 # HD Textures (cb4.hd-textures): made from the player's disc by tools/assets/cb4_hdpack.py, run with the Python that builds the game.
 find_package(Python3 COMPONENTS Interpreter)
+# The launcher makes the pack again when its version is not the tool's: the tool's VERSION is the only place where it is written.
+# 0.2.0 and 0.3.0 wrote it here too and forgot it: the pack was made again at every start.
+set(_tool "${CMAKE_CURRENT_SOURCE_DIR}/tools/assets/cb4_hdpack.py")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_tool}")
+file(STRINGS "${_tool}" _pack_version REGEX "^VERSION = [0-9]+")
+string(REGEX MATCH "[0-9]+" _pack_version "${_pack_version}")
+if(_pack_version STREQUAL "")
+    message(FATAL_ERROR "no VERSION in ${_tool}")
+endif()
 set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/cb4_hd_textures.cpp" PROPERTIES
-    COMPILE_DEFINITIONS "CB4_PYTHON=\"${Python3_EXECUTABLE}\";CB4_SOURCE_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}\"")
+    COMPILE_DEFINITIONS "CB4_PYTHON=\"${Python3_EXECUTABLE}\";CB4_SOURCE_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}\";CB4_PACK_VERSION=${_pack_version}")
 # One line per disc. What else a new disc needs: NOTES.md, "To add a disc".
 cb4_program(Europe 1 game.toml SCES_022.83)
 cb4_program(USA    2 Cool_Boarders_4_USA.game.toml SCUS_945.59)

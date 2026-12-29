@@ -2,6 +2,11 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.3.1 (2026-12-29)
+
+- HD textures: the pack was made again at every start of the game since 0.2.0, and a pack of 0.1.1 was never replaced by the newer pictures. Both
+  are repaired: the pack is made once, and again only when its pictures change.
+
 ## 0.3.0 (2026-12-29)
 
 - Dithering is now off by default: at high resolution the console's pattern showed as a checkerboard on the snow. Display > Dithering in the game's
