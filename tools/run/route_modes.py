@@ -11,8 +11,9 @@ to_main()
 for _ in range(dict(two=1, four=2).get(MODE, 0)): press('DOWN', after=60)
 shot('mode-chosen')
 reach('next', lambda: screen() not in ('main', ''), keys='CROSS', patience=120); say(f'screen "{screen()}"'); shot('next')
+TYPE = None                            # the screen that asks for the game type: the game comes back to it after the final standings
 if MODE == 'tourney':
-    reach('type', lambda: screen() not in ('main', 'name', ''), keys='CROSS', patience=120); shot('game-type')
+    reach('type', lambda: screen() not in ('main', 'name', ''), keys='CROSS', patience=120); shot('game-type'); TYPE = screen()
     frames(200); press('DOWN', after=60); press('DOWN', after=60); shot('tournament-chosen'); press('CROSS', after=200)
 def play(n):
     gaps0 = sound()[0]; t0 = time.time(); f0 = frame(); k = 0; print('unknown dispatches:', call('dispatch_stats').get('miss_total'))
@@ -39,6 +40,7 @@ while steps_left:
         else: frames(60)
         continue
     if s == 'main' and events: break
+    if events and s == TYPE: break      # the tournament is over
     if not events and s != 'event': before.add(s)
     if wanted and events >= wanted and s in before: break      # past the results: the game asks for a set-up again
     same_screen = same_screen + 1 if s == last else 0; last = s
@@ -51,5 +53,5 @@ while steps_left:
 else: fail('the screens after the events did not come to an end')
 shot('end'); say(f'{events} event(s), screen "{screen()}"')
 report(); print('sound gaps in all:', sound()[0], 'dropped:', sound()[1])
-if not events or (not wanted and screen() != 'main'): fail('the events were not all played to their end')
+if not events or (not wanted and screen() not in ('main', TYPE)): fail('the events were not all played to their end')
 print('MODE OK', MODE, events)
