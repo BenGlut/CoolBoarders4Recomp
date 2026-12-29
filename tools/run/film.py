@@ -38,7 +38,7 @@ def still(path):
     if not call('screenshot_hires', path=path).get('ok'): fail('no picture')
 def play(pictures, last):
     """the run from the save state -> the sound samples from its first picture to its last; its last picture goes to <last>"""
-    state('load'); at = 0; a = tap()
+    state('load'); step(4); at = 0; a = tap()      # the first pictures after a load still show the state's own low resolution one
     for keys, n in runs:
         put(1, keys)
         if pictures:

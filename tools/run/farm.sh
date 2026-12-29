@@ -70,8 +70,8 @@ case "$1" in
     DISC=1 run gen1 tools/run/generate.sh && DISC=1 run build1 tools/run/build.sh measure || { tail -20 logs/farm-gen1.txt logs/farm-build1.txt; exit 1; }
     run pack python3 tools/assets/cb4_hdpack.py ISO/*.cue --out build-hdpack/pack --ai || exit 1
     rm -rf logs/take; mkdir -p logs/take/stills
-    jpg() { mkdir -p logs/take/$1.jpg && sips -s format jpeg -s formatOptions 92 logs/take/$1/*.png --out logs/take/$1.jpg >/dev/null || exit 1
-      for f in logs/take/$1/f??[05]0.png; do cp $f logs/take/stills/$1-$(basename $f); done; rm -rf logs/take/$1; mv logs/take/$1.jpg logs/take/$1; }
+    jpg() { mkdir -p logs/take/$1.jpg && sips -z 1080 1440 -s format jpeg -s formatOptions 92 logs/take/$1/*.png --out logs/take/$1.jpg >/dev/null || exit 1
+      for f in logs/take/$1/f??[05]0.png; do cp $f logs/take/stills/$1-$(basename $f); done; rm -rf logs/take/$1; mv logs/take/$1.jpg logs/take/$1; sips -z 1080 1440 logs/take/stills/$1-*.png >/dev/null; }
     for s in hd original; do
       if [ $s = hd ]; then set -- GAME_HD=build-hdpack/pack PSX_DITHERING=0; else set -- PSX_DITHERING=1; fi
       run take$s env DISC=1 IR=4x SIDE=$s PSX_X_DEBUG_PAUSE=1 "$@" tools/run/run.sh build-measure tools/run/film.py logs/take ${SEED:-7}; ok=$?
