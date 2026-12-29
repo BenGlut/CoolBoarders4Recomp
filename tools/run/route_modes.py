@@ -31,7 +31,7 @@ def play(n):
         for p in range(1, PADS + 1): put(p)
         for p in range(1, PADS + 1): press('TRIANGLE', port=p, after=60 // PADS)          # past the replay: each rider's own pad (they take turns)
     say(f'event {n} left after {time.time() - t0:.0f} s, {(frame() - f0) / (time.time() - t0):.2f} VBlanks a second, {sound()[0] - gaps0} sound gap(s), screen "{screen()}"')
-events = 0; seen = []; last = None; same_screen = 0; steps_left = 300; before = set(); wanted = int(os.environ.get('EVENTS', '1' if PADS > 1 else '0'))     # 0: all of them
+events = 0; seen = []; last = None; same_screen = 0; steps_left = 2000; before = set(); wanted = int(os.environ.get('EVENTS', '1' if PADS > 1 else '0'))     # 0: all of them
 while steps_left:
     steps_left -= 1; s = screen()
     if s == '':
