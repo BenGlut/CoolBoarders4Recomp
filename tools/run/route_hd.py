@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """route_hd.py: menus, start of a run, down the hill, pause, with a picture at each place (logs/walk). With GAME_HD=<pack> (run.sh) it also prints,
 place by place, the engine's count of textured draws that took an HD picture and the live uploads that the pack does not hold -> logs/hd-count.json.
+DITHER=1: each place also in the three dithering modes -> logs/dither.
 Run it without GAME_HD too and compare the pictures."""
 import json
 from cb4 import *
@@ -12,6 +13,10 @@ def read():
 def place(name):
     global old
     frames(100); shot(('hd-' if ON else 'sd-') + name)
+    if os.environ.get('DITHER'):    # rule C92: the same place in the three dithering modes (1 on the console's grid, 0 off, 2 fine)
+        os.makedirs(f'{W}/logs/dither', exist_ok=True)
+        for m in (1, 0, 2): call('dithering', mode=m); frames(2); call('screenshot_hires', path=f"{W}/logs/dither/{'hd' if ON else 'sd'}-{name}-{m}.png")
+        call('dithering', mode=1)
     if not ON: return
     os.makedirs(f'{W}/logs/stills', exist_ok=True)                                        # the picture at the internal resolution, for the page of the game
     if not call('screenshot_hires', path=f'{W}/logs/stills/{name}.png').get('ok'): say(name, 'no picture at the internal resolution')
