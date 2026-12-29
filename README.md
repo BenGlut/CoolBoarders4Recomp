@@ -61,7 +61,7 @@
 | **Events** | Down hill, slope style, half pipe, big air and CBX, each played to its results by script on the European disc; big air on the American one too. A whole tournament played to its final standings on the European disc |
 | **Speed and sound** | Big Air events from the macOS kit at the console's speed, without a gap in the sound: five minutes with this version, 30 minutes with 0.1.1, whose engine differs from this one only in the HD textures (European disc, four times the console's resolution) |
 | **Memory card** | Options and records saved, then loaded after a restart, on both discs |
-| **HD textures** | Made on your computer from your own disc: mountains, skies, riders and menus. Off until you switch them on in the launcher's **Mods** page. The boxes of the top bar and the clock stay as on the disc |
+| **HD textures** | Made on your computer from your own disc: mountains, skies, riders and menus. Off until you switch them on in the launcher's **Mods** page. Only the small figures of the clock and of the top bar stay as on the disc |
 | **Several players** | Two and four players, each played through a down hill race to the save of the records by script on the European disc, with two controllers; not tried by a person |
 | **BIOS** | None to find: the free OpenBIOS is built in |
 

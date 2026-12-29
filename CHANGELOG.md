@@ -8,6 +8,7 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
   menu brings it back.
 - With HD textures on, the event signs, the boards to choose from and the other pictures of the menus are now in HD too, on both discs. The game
   makes the pack again once.
+- With HD textures on, the top bar of a run (TIME, SCORE, KPH...) and the riders' names are now drawn smooth. The small figures stay as on the disc.
 - With HD textures on, loading a save state no longer drops the pictures back to the console's own (engine correction).
 
 ## 0.2.0 (2026-12-29)

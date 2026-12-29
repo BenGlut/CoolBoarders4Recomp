@@ -76,9 +76,11 @@ the disc. Read by `tools/assets/cb4_textures.py`.
   (coordinates only, made by `tools/run/route_rects.py` and `vram.py`). Where the palette cannot be told from the disc, the pack holds an index
   picture that follows any palette.
 - HD pack on the European disc (2026-12-28): in the race, every textured draw takes an HD picture (68,000 to 116,000 a view); menus 87 to 100 %.
-  What stays original: pieces under 8 dots wide or high (the clock's digits, 6 x 7 with soft edges) and the boxes of the top bar (TIME, KPH,
-  RUN, rider names; 12 high): the first pass turns their letters into lumps. The AI alone makes them clean when its input is a Catmull-Rom x2 and
-  not the first pass (`hero/hd-bar.png`): that needs an option in the common `dualpass.py` (asked of Master Recomp, 2026-12-29).
+  What stays original: pieces under 8 dots wide or high (the clock's digits and the figures of the bar, 6 x 7).
+- The boxes of the top bar and the riders' names (12 high, 0.3.0): their edges are a dot wide and Scale2x turns their letters into lumps, so they
+  are "soft" (common `dualpass.py`, commit da51568): the AI takes a Catmull-Rom x2 of the disc's dots instead of pass 1 (`hero/hd-bar.png`).
+  A dot the AI made brighter than the disc's grey then took the box's blue as the nearest entry: `art.kinds` keeps grey texels to grey entries.
+  The names are listed by hand in `cb4_hdpack.py` (`NAMES`): a capture only sees the riders of its run. European sheet: 20 names, American: 16.
   Counts: `docs/hd-coverage.json`.
 - CD.DAT member 1 (0.3.0): the pictures that the front end unpacks one at a time (the game calls them "RLE pictures"; they are zlib): 13 event
   signs (182 x 158), 46 boards on the European disc and 44 on the American (200 x 100), and 12 to 14 small ones, all 256 colours. A table of
