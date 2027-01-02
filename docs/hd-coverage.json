@@ -1,6 +1,6 @@
 {
- "version": "0.3.1",
- "where": "Source build at four times the console's resolution (OpenGL) on a Mac mini M4, engine 315e3cd6, 2026-12-30: each disc with the pack made from it (pack version 7), its own tables of letters. The game's screens are in English only.",
+ "version": "0.4.0",
+ "where": "Source build at four times the console's resolution (OpenGL) on a Mac mini M4, engine 1acccd5c, 2027-01-02: each disc with the pack made from it (pack version 8), its own tables of letters. The game's screens are in English only.",
  "counter": "applied_draws",
  "scenes": {
   "main menu": [
@@ -8,28 +8,28 @@
    6432
   ],
   "choice of the event": [
-   6834,
-   6834
+   6732,
+   6732
   ],
   "sign and board of the event": [
    6978,
    6978
   ],
   "start of a run": [
-   67465,
-   67465
+   66795,
+   66795
   ],
   "down the slope": [
-   117125,
-   117125
+   119183,
+   119183
   ],
   "further down": [
-   71837,
-   71837
+   93222,
+   93222
   ],
   "pause": [
-   75200,
-   75200
+   93500,
+   93500
   ],
   "main menu (American disc)": [
    4800,
@@ -44,20 +44,20 @@
    5204
   ],
   "start of a run (American disc)": [
-   60065,
-   60065
+   79282,
+   79282
   ],
   "down the slope (American disc)": [
-   112495,
-   112495
+   115667,
+   115667
   ],
   "further down (American disc)": [
-   94291,
-   94291
+   94679,
+   94679
   ],
   "pause (American disc)": [
-   98787,
-   98787
+   91902,
+   91902
   ]
  },
  "files": {
@@ -73,6 +73,6 @@
   "both": 5464,
   "first_only": 95,
   "original": 17,
-  "why": "95 pieces under 12 dots wide or high (icons, letters of 15 x 10, menu titles of 141 x 11): too few dots for the AI, which breaks them; the first pass is kept, looked at side by side with the disc's. 30 of the 5464 (top bar, riders' names) are letters with soft edges: a smooth curve of the disc's dots takes the place of the first pass. American disc: 5426 both (26 such), 202 first only, 76 original."
+  "why": "95 pieces under 12 dots wide or high (icons, letters of 15 x 10, menu titles of 141 x 11): too few dots for the AI, which breaks them; the first pass is kept, looked at side by side with the disc's. 30 of the 5464 (top bar, riders' names) are letters with soft edges: a smooth curve of the disc's dots takes the place of the first pass. American disc: 5426 both (26 such), 202 first only, 76 original. These counts were taken with the tables of 0.3.1; the pieces added by 0.4.0 follow the same rule."
  }
 }
