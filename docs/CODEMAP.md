@@ -2,7 +2,7 @@
 
 Written by a script before each commit (format 2); do not edit. A better line here = a better first sentence in the file.
 
-Version 0.3.1. psxrecomp 315e3cd647; recomp-ui c40e9d59d1
+Version 0.4.0. psxrecomp 1acccd5cf4; recomp-ui c40e9d59d1
 
 ## Editions of the disc: one program each
 | serial | disc | DISC | configuration | load | entry | code size | known functions | generated in | md5 of track 1 |
@@ -55,6 +55,7 @@ Version 0.3.1. psxrecomp 315e3cd647; recomp-ui c40e9d59d1
 - `checks.py`: [folder]: quick checks of a game repository, without a build and without game data.
 - `heavy_lock.sh`: shared from the notes folder (shared/heavy_lock.sh), v7: a queue inside the same queue does not block, a priority is a head start, three hours for 1, ...
 - `make_icon.py`: the port's own icon (a snowboard in the air over a mountain, drawn here; nothing from the game) and its logo.
+- `strip_setup_test_data.py`: Remove memory-card and save-state data from player setup kits.
 
 ## tools/assets
 - `cb4_hdpack.py`: make an HD texture pack for Cool Boarders 4 (PS1, European or American disc) from your own disc.
@@ -87,6 +88,7 @@ Version 0.3.1. psxrecomp 315e3cd647; recomp-ui c40e9d59d1
 - `route_save.py`: options menu, turn FIGHTING off, SAVE OPTIONS to the memory card (saves-test/), and check that the card holds the save.
 - `route_soak.py`: 30 minutes without a stop (SOAK_MIN), Big Air after Big Air: results, rider, next event.
 - `route_state.py`: save|load: a save state in slot 1, made in a Big Air run or loaded from the main menu (to prove that a state made by the last public version is still ...
+- `route_wide.py`: (a measure build, GAME_HD=<pack>): many more screens than route_hd.
 - `run.sh`: <build folder> <script.py> [arguments]: start the game hidden and silent on port 4389 (CB4_PORT) with its own memory cards, run the script, stop the ...
 - `steps.py`: what every route needs, any game.
 - `vram.py`: the video memory of the menus and of a down hill -> logs/ram/vram-<edition>-<place>.bin (1024 x 512 words, little-endian), with the memory of the ...

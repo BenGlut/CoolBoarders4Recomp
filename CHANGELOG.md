@@ -2,6 +2,13 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.4.0 (2027-01-02)
+
+- HD textures: more letters, icons and signs are made larger, on both discs. Their places were noted on many more screens of the game (every entry
+  of the main menu, the choices before a run, tricks, the pause). The pack is made again once after the update.
+- A newer engine.
+- The kits no longer carry the memory cards of the engine's own tests.
+
 ## 0.3.1 (2026-12-30)
 
 - HD textures: the pack was made again at every start of the game since 0.2.0, and a pack of 0.1.1 was never replaced by the newer pictures. Both

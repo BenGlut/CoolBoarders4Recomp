@@ -10,6 +10,7 @@
 #   hd      Europe (DISC=2: America): make the HD pack from the disc (with the AI), then the same menus and run without and with it
 #   film    Europe, measure build, HD, 4x: 30 seconds down the mountain for the film (SEEDS, EVERY, EVENT)
 #   rects   both discs (DISCS="1" or "2"), measure build: the rectangles of texture drawn in the menus and a run, for the sheets of letters and icons
+#   wide    both discs, measure build, HD pack: every screen route_wide.py can reach; what is drawn and what has no HD picture -> logs/ram/wide-*.json
 #   look    generate and build, then the Europe menus: options, four pads, into a race; pictures in logs/kept, memory in logs/ram
 cd "$(dirname "$0")/../.." || exit 1; mkdir -p logs
 C=psxrecomp/recompiler/build/CMakeCache.txt; [ ! -f $C ] || grep -q "CMAKE_HOME_DIRECTORY:INTERNAL=$PWD/" $C || rm -rf psxrecomp/recompiler/build    # copied from another computer
@@ -82,6 +83,17 @@ case "$1" in
     run pack python3 tools/assets/cb4_hdpack.py ISO/*.cue --out build-hdpack/pack --ai || exit 1
     rm -rf logs/film
     for s in ${SEEDS:-4}; do run film$s env DISC=1 IR=4x PSX_X_DEBUG_PAUSE=1 GAME_HD=build-hdpack/pack tools/run/run.sh build-measure tools/run/film.py logs/film/s$s $s; grep -E "FILM|FAIL|filmed|unknown" logs/farm-film$s.txt | tail -4; done ;;
+  wide)
+    for d in ${DISCS:-1 2}; do
+      I=ISO; [ $d = 2 ] && I=ISO/USA
+      DISC=$d run gen$d tools/run/generate.sh && DISC=$d run build$d tools/run/build.sh measure || { tail -20 logs/farm-gen$d.txt logs/farm-build$d.txt; exit 1; }
+      rm -rf build-hdpack/pack; run pack$d python3 tools/assets/cb4_hdpack.py $I/*.cue --out build-hdpack/pack --ai --ai-cache "$HOME/RecompWorker/_shared" || { tail -8 logs/farm-pack$d.txt; exit 1; }
+      for part in ${PARTS:-menus race two tourney}; do
+        CB4_PORT=4889 DISC=$d PART=$part GAME_HD=build-hdpack/pack run wide$d-$part tools/run/run.sh build-measure tools/run/route_wide.py
+        grep -E "rectangles;|WIDE|FAIL" logs/farm-wide$d-$part.txt | cut -c1-200 | tail -3
+        rm -rf logs/kept/$d-wide-$part; mv logs/kept/$d-route_wide logs/kept/$d-wide-$part     # the next part would write over them
+      done
+    done ;;
   rects)
     for d in ${DISCS:-1 2}; do
       DISC=$d run gen$d tools/run/generate.sh && DISC=$d run build$d tools/run/build.sh measure || { tail -20 logs/farm-gen$d.txt logs/farm-build$d.txt; exit 1; }

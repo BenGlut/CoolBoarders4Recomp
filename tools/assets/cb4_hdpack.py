@@ -12,7 +12,7 @@ of the palette."""
 import os, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cb4_rects as r, cb4_textures as t, dualpass as d
-VERSION = 7      # raise it when the pictures change: the launcher then makes the pack again
+VERSION = 8      # raise it when the pictures change: the launcher then makes the pack again
 PIECE = 256      # a large picture is cut into pieces that the AI's pages can hold; each piece sees what lies around it
 
 def names(at, places): return tuple((0, at, x, y, 62, 12) for x, y in places)
